@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anurag R. | Your next teammate</title>
+    <meta name="description" content="Anurag R., SOC analyst and security engineer." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/charles-rosie.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <main class="hero" id="hero">
+      <canvas class="layer layer--bg" id="bg" aria-hidden="true"></canvas>
+      <img class="char" src="/media/character-ink.webp" alt="Anurag, drawn in ink" width="462" height="1400" />
+      <canvas class="layer layer--ink" id="ink" aria-hidden="true"></canvas>
+
+      <header class="bar">
+        <a class="bar__mark" href="/" aria-label="Home">AR</a>
+        <nav class="bar__nav" aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#about" class="is-accent">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <h1 class="title">
+        <span class="title__kicker"><span>Meet</span></span>
+        <span class="title__line"><span>Your next</span></span>
+        <span class="title__line"><span>teammate</span></span>
+      </h1>
+
+      <p class="hint">Scroll</p>
+
+      <!-- White comic page that the ink floods into -->
+      <section class="page" aria-label="About">
+        <canvas class="comic" id="comic" aria-hidden="true"></canvas>
+        <figure class="panel panel--inset panel--face"><img src="/media/inset-face.webp" alt="" width="720" height="540" /></figure>
+        <figure class="panel panel--inset panel--hands"><img src="/media/inset-hands.webp" alt="" width="720" height="540" /></figure>
+        <p class="cap cap--one"><span>Meet Anurag.</span><span>SOC analyst. Professional night owl.</span></p>
+        <p class="cap cap--two"><span>Most nights, you'll find me here,</span><span>reading logs nobody else wants to read.</span></p>
+
+        <figure class="panel panel--inset at-right inset-logs"><img src="/media/inset-logs.webp" alt="" width="720" height="540" /></figure>
+        <p class="cap at-tl cap-logs"><span>Line by line,</span><span>until the logs start talking.</span></p>
+        <figure class="panel panel--inset at-left inset-hunt"><img src="/media/inset-hunt.webp" alt="" width="720" height="540" /></figure>
+        <p class="cap at-br cap-hunt"><span>Most alerts are noise.</span><span>I hunt for the one that isn't.</span></p>
+        <figure class="panel panel--inset at-right inset-build"><img src="/media/inset-build.webp" alt="" width="720" height="540" /></figure>
+        <p class="cap at-tl cap-build"><span>After hours, I build my own tools:</span><span>Greywatch, Mini-SOAR, vulnx.</span></p>
+        <figure class="panel panel--inset at-left inset-fix"><img src="/media/inset-fix.webp" alt="" width="720" height="540" /></figure>
+        <p class="cap at-br cap-fix"><span>And when something breaks,</span><span>I open it up to see why.</span></p>
+      </section>
+    </main>
+
+    <script>
+      import '../scripts/hero.js';
+    </script>
+  </body>
+</html>

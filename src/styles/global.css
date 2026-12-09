@@ -1,0 +1,82 @@
+/* Charles Rosie: check the font licence before publishing. */
+@font-face {
+  font-family: 'Charles Rosie';
+  src: url('/fonts/charles-rosie.woff2') format('woff2'),
+       url('/fonts/charles-rosie.woff') format('woff');
+  font-display: block;
+}
+
+:root {
+  --ink: #1d1d1d;
+  --paper: #f3f1ec;
+  --accent: #e0483e;
+  --display: 'Charles Rosie', Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--ink); color: var(--paper); }
+html { overflow-x: hidden; }
+body { font-family: var(--display); -webkit-font-smoothing: antialiased; }
+
+.hero { position: relative; height: 100vh; height: 100svh; display: grid; place-items: center; overflow: hidden; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.layer--bg { z-index: 0; }
+.layer--ink { z-index: 3; }
+
+.bar { position: absolute; z-index: 7; inset: 1.1rem 1.25rem auto; display: flex; justify-content: space-between; align-items: center; }
+.bar__mark { width: 2.4rem; height: 2.4rem; border: 1.5px solid var(--paper); border-radius: 50%; display: grid; place-items: center; color: var(--paper); text-decoration: none; font-size: 1rem; letter-spacing: .02em; }
+.bar__nav { display: flex; gap: 1.1rem; background: var(--paper); padding: .35rem .8rem; }
+.bar__nav a { color: var(--ink); text-decoration: none; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+.bar__nav a.is-accent { color: var(--accent); }
+.bar__nav a:hover { text-decoration: underline; }
+
+.title { position: relative; z-index: 4; text-align: center; font-weight: 400; line-height: .86; margin-top: -24vh; pointer-events: none; }
+.title > span { display: block; overflow: hidden; padding-bottom: .04em; }
+.title > span > span { display: inline-block; will-change: transform; }
+.title__kicker { font-size: clamp(1.1rem, 2.4vw, 2rem); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .2em; }
+.title__line { font-size: clamp(3.4rem, min(12.5vw, 17vh), 11rem); text-transform: uppercase; }
+
+.char { position: absolute; z-index: 8; left: 50%; bottom: 0; height: 44vh; width: auto; margin-left: -7.3vh; transform-origin: 50% 100%; pointer-events: none; will-change: transform; }
+
+.hint { position: absolute; z-index: 4; right: 1.25rem; bottom: 1.1rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+
+/* ---------- the white comic page ---------- */
+.page { position: absolute; inset: 0; z-index: 6; background: var(--paper); color: var(--ink); visibility: hidden; opacity: 0;
+  --pw: min(84vw, 142.2vh); /* panel width, same maths as sequence.js */ }
+.comic { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.panel { position: absolute; margin: 0; border: 3px solid var(--ink); background: var(--paper); overflow: hidden; }
+.panel--inset { width: min(19vw, 30vh); aspect-ratio: 4 / 3; box-shadow: 6px 6px 0 var(--ink); }
+.panel--inset img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.panel--face { left: max(1.5vw, calc(50% - var(--pw) / 2 - 4vw)); top: 34vh; rotate: -2deg; }
+.panel--hands { right: max(1.5vw, calc(50% - var(--pw) / 2 - 4vw)); top: 57vh; rotate: 1.5deg; }
+.cap { position: absolute; display: flex; flex-direction: column; gap: .15em; padding: .6em .8em; background: var(--paper); border: 1.5px solid var(--ink);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace; font-size: clamp(.62rem, .9vw, .82rem); letter-spacing: .06em; text-transform: uppercase; line-height: 1.45; }
+.cap--one { left: calc(50% - var(--pw) / 2 + 3vw); top: 70vh; }
+.cap--two { right: calc(50% - var(--pw) / 2 + 3vw); top: 14vh; }
+/* placements shared by the later panels */
+.at-left { left: max(1.5vw, calc(50% - var(--pw) / 2 - 4vw)); top: 34vh; rotate: -2deg; }
+.at-right { right: max(1.5vw, calc(50% - var(--pw) / 2 - 4vw)); top: 57vh; rotate: 1.5deg; }
+.cap.at-tl { left: calc(50% - var(--pw) / 2 + 3vw); top: 14vh; }
+.cap.at-br { right: calc(50% - var(--pw) / 2 + 3vw); top: 70vh; }
+body.on-paper .bar__mark { color: var(--ink); border-color: var(--ink); }
+body.on-paper .bar__nav { background: var(--ink); }
+body.on-paper .bar__nav a { color: var(--paper); }
+body.on-paper .bar__nav a.is-accent { color: #d9b26f; }
+
+@media (max-aspect-ratio: 1/1) {
+  .panel--inset { width: 38vw; }
+  .panel--face { left: 3vw; top: 10vh; }
+  .panel--hands { right: 3vw; top: auto; bottom: 6vh; }
+  .cap--one { left: 5vw; top: 26vh; }
+  .cap--two { right: 5vw; top: 10vh; }
+  .at-left { left: 3vw; top: 10vh; }
+  .at-right { right: 3vw; top: auto; bottom: 6vh; }
+  .cap.at-tl { left: 5vw; top: 11vh; }
+  .cap.at-br { left: 5vw; right: auto; top: auto; bottom: 6vh; }
+}
+
+@media (max-width: 600px) {
+  .char { height: 40vh; margin-left: -6.6vh; bottom: 3vh; }
+  .bar__nav { gap: .7rem; }
+  .title { margin-top: -26vh; }
+}
