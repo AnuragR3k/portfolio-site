@@ -21,10 +21,15 @@
     </div>
     <section class="cb" id="cb" aria-label="Respawn, a comic">
       <!-- the comic store the book is being read in (art: assets-src/comic-scripts/store.py) -->
-      <div class="store" aria-hidden="true">
+      <div class="store">
         <div class="store__scene">
-          <div class="store__wall" id="storeWall"></div>
-          <div class="store__front" id="storeFront"></div>
+          <div class="store__wall" id="storeWall" aria-hidden="true"></div>
+          <div class="store__front" id="storeFront" aria-hidden="true"></div>
+          <!-- the two BACK ISSUES signs on the counter: ask me about older work by email (live only while the cover shows) -->
+          <div class="store__links" id="storeLinks">
+            <a class="store__btn store__btn--l" href="mailto:anuragraghatwan8@gmail.com?subject=Back%20issues" aria-label="Ask for back issues by email"></a>
+            <a class="store__btn store__btn--r" href="mailto:anuragraghatwan8@gmail.com?subject=Back%20issues" aria-label="Ask for back issues by email"></a>
+          </div>
         </div>
       </div>
       <div class="cb-stage">
@@ -187,10 +192,23 @@
       </div>
     </dialog>
     <section class="next" id="contact" aria-label="Contact">
+      <!-- same comic store, standing still, with the contact flyer taped up in front -->
+      <div class="store store--still" aria-hidden="true">
+        <div class="store__scene">
+          <div class="store__wall"></div>
+          <div class="store__front"></div>
+        </div>
+      </div>
+      <div class="next__card">
       <p class="next__kicker">Issue no.02 · coming soon</p>
       <h2 class="next__title">Your next teammate.</h2>
       <p class="next__line">Builder. Problem solver. Recovering twelve-hours-a-day gamer.</p>
-      <a class="next__btn" href="https://github.com/AnuragR3k" rel="noopener">See my work on GitHub</a>
+      <div class="next__btns">
+        <a class="next__btn" href="mailto:anuragraghatwan8@gmail.com">Email me</a>
+        <a class="next__btn next__btn--alt" href="https://github.com/AnuragR3k" rel="noopener">See my work on GitHub</a>
+      </div>
+      <a class="next__mail" href="mailto:anuragraghatwan8@gmail.com">anuragraghatwan8@gmail.com</a>
+      </div>
     </section>
     <script src="../scripts/comic.js"></script>
   </body>
@@ -209,10 +227,21 @@
       var(--ink); }
   .cb-stage { position: absolute; inset: 0; perspective: 1400px; perspective-origin: 50% 50%; }
   /* comic store backdrop: one 2:1 scene that covers the screen; wall and counter drift apart for depth */
-  .store { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-  .store__scene { position: absolute; left: 50%; top: 50%; width: max(106vw, 106vh * 2); width: max(106vw, 106svh * 2); aspect-ratio: 2 / 1; translate: -50% -50%; }
+  .store { position: absolute; inset: 0; overflow: hidden; pointer-events: none; --sw: max(106vw, 106vh * 2); }
+  @supports (height: 1svh) { .store { --sw: max(106vw, 106svh * 2); } }
+  /* centred with margins, not a transform, so the sign links below can sit above the book */
+  .store__scene { position: absolute; left: 50%; top: 50%; width: var(--sw); height: calc(var(--sw) / 2); margin: calc(var(--sw) / -4) 0 0 calc(var(--sw) / -2); }
   .store__wall { position: absolute; inset: 0; background: url(/comic/store-wall.webp) center / 100% 100% no-repeat; will-change: transform; filter: blur(1.3px); }
   .store__front { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 2400 / 360; background: url(/comic/store-front.webp) center / 100% 100% no-repeat; will-change: transform; transform-origin: 50% 100%; filter: blur(.6px); }
+  .store__links { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--sw) * .15); z-index: 3; transform-origin: 50% 100%; pointer-events: none; }
+  .store__btn { position: absolute; top: 36%; width: 8.2%; height: 16%; pointer-events: auto; border-radius: 3px; }
+  .store__btn--l { left: 10.5%; }
+  .store__btn--r { left: 81.3%; }
+  .store__btn::after { content: 'Email me'; position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 0; padding: 5px 8px; border: 3px solid var(--ink); background: var(--lime); color: var(--ink);
+    font: 400 17px/1 'Bangers', Impact, sans-serif; letter-spacing: .08em; white-space: nowrap; box-shadow: 4px 4px 0 var(--orange); rotate: -3deg; opacity: 0; transition: opacity .15s steps(2); }
+  .store__btn:hover, .store__btn:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+  .store__btn:hover::after, .store__btn:focus-visible::after { opacity: 1; }
+  .store__links.is-off .store__btn { pointer-events: none; visibility: hidden; }
   .store::after { content: ''; position: absolute; inset: 0;
     background: radial-gradient(ellipse 60% 62% at 50% 50%, rgba(29, 26, 26, .16), rgba(29, 26, 26, .62) 100%), rgba(29, 26, 26, .22); }
   .cb-fit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: scale3d(var(--fit, .7), var(--fit, .7), var(--fit, .7)); }
@@ -355,15 +384,27 @@
     -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 9px 9px 0 var(--orange); letter-spacing: -.02em; }
   .stamp { position: absolute; right: 40px; bottom: 30px; padding: 10px 20px; border: 5px solid var(--orange); color: var(--orange); background: var(--paper); text-decoration: none;
     font: 400 36px/1 'Bangers', Impact, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
-  .next { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-content: center; gap: 22px; padding: 12vh 7vw; text-align: center;
-    background: radial-gradient(circle, rgba(47, 154, 72, .3) 1.5px, transparent 1.8px) 0 0 / 10px 10px, var(--paper); color: var(--ink); }
+  .next { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 10vh 6vw; overflow: hidden; text-align: center;
+    background: var(--ink); color: var(--ink); }
+  /* the contact flyer, taped up in the store */
+  .next__card { position: relative; z-index: 1; display: grid; gap: 22px; justify-items: center; width: min(1180px, 100%); padding: clamp(34px, 5vw, 64px) clamp(20px, 4vw, 60px);
+    background: radial-gradient(circle, rgba(47, 154, 72, .3) 1.5px, transparent 1.8px) 0 0 / 10px 10px, var(--paper);
+    border: 5px solid var(--ink); box-shadow: 14px 14px 0 var(--orange); rotate: -1deg; }
+  .next__card::before, .next__card::after { content: ''; position: absolute; top: -20px; width: min(150px, 30%); height: 38px; background: rgba(155, 214, 85, .78); box-shadow: 0 2px 0 rgba(29, 26, 26, .25); }
+  .next__card::before { left: 7%; rotate: -6deg; }
+  .next__card::after { right: 7%; rotate: 5deg; background: rgba(243, 173, 149, .8); }
   .next__kicker { margin: 0; font: 400 19px/1 'Bangers', Impact, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--green); }
-  .next__title { margin: 0; font: 400 min(12vw, 140px)/.95 'Charles Rosie', Georgia, serif; text-shadow: .05em .04em 0 var(--lime); }
+  .next__title { margin: 0; font: 400 min(10.5vw, 124px)/.95 'Charles Rosie', Georgia, serif; text-shadow: .05em .04em 0 var(--lime); }
   .next__line { margin: 0; font-size: min(5vw, 30px); font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'dlig' 0, 'calt' 0; }
   .next__roles { margin: 0; font: 700 18px/1.4 'Comic Neue', 'Comic Sans MS', sans-serif; }
   .next__projects { margin: 0; font: 400 18px/1.5 'Bangers', Impact, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
   .next__btn { justify-self: center; margin-top: 10px; padding: 16px 26px; border: 4px solid var(--ink); background: var(--lime); color: var(--ink); text-decoration: none;
     font: 400 24px/1 'Bangers', Impact, sans-serif; letter-spacing: .08em; text-transform: uppercase; box-shadow: 7px 7px 0 var(--orange); }
+  .next__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 10px; }
+  .next__btns .next__btn { margin-top: 0; }
+  .next__btn--alt { background: var(--paper); }
+  .next__mail { justify-self: center; color: var(--ink); font: 700 19px/1.3 'Comic Neue', 'Comic Sans MS', sans-serif; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .next__mail:hover { color: var(--green); }
   .next__btn:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--orange); }
 
   @font-face { font-family: 'Bangers'; src: url('/fonts/bangers.woff2') format('woff2'); font-weight: 400; font-display: block; }

@@ -366,7 +366,9 @@ if (!reduce) {
 // The wall and the counter sit at different depths: they slide a little against the cursor and the
 // camera's pan, and lean in when the camera dives into a page. Smooth, small moves only.
 {
-  const wall = $('#storeWall'), front = $('#storeFront'), stage = $('#cb');
+  const wall = $('#storeWall'), front = $('#storeFront'), links = $('#storeLinks'), stage = $('#cb');
+  // the counter signs are only clickable while the closed cover is showing; after that the open book covers them
+  if (links) gsap.ticker.add(() => links.classList.toggle('is-off', tl.time() > 1.85));
   if (!reduce && wall && front) {
     let tx = 0, ty = 0, mx = 0, my = 0, last = '';
     stage.addEventListener('pointermove', (e) => {
@@ -387,6 +389,7 @@ if (!reduce) {
       last = key;
       wall.style.transform = `translate3d(${(-mx * 10 + px * 10).toFixed(1)}px, ${(-my * 6).toFixed(1)}px, 0) scale(${(1 + dive * 0.035).toFixed(4)})`;
       front.style.transform = `translate3d(${(-mx * 24 + px * 26).toFixed(1)}px, ${(-my * 10 + dive * 46).toFixed(1)}px, 0) scale(${(1 + dive * 0.07).toFixed(4)})`;
+      if (links) links.style.transform = front.style.transform;
     });
   }
 }
