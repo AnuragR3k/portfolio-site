@@ -1,7 +1,9 @@
-// Two layers from one shader:
+// Three layers from one shader:
 //   layer 0: charcoal background with wind-blown brush streaks
 //   layer 1: the white ink bank and droplets, transparent elsewhere,
 //            drawn in front of the character so he stands half in the ink.
+//   layer 2: the wipe between comic panels: a charcoal bank rises over the
+//            page, then the white bank floods back over it, like the landing.
 const vert = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 
 const frag = `
@@ -10,6 +12,8 @@ uniform vec2 uRes;
 uniform float uTime;
 uniform float uLevel;   // 0 = resting bank, 1 = sunk off screen, negative = rising (-2.6 floods the screen)
 uniform float uLayer;
+uniform float uDark;    // layer 2: top of the charcoal bank (-1 hidden, 0.62 covers the screen)
+uniform float uLight;   // layer 2: top of the white bank
 
 float hash(float n){ return fract(sin(n*127.1)*43758.5453); }
 float hash2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7)))*43758.5453); }
@@ -73,6 +77,14 @@ float drops(vec2 p, float aspect, float base, float t){
   return d;
 }
 
+vec3 charcoal(vec2 p, vec2 uv, float t, float grain){
+  vec3 col = vec3(0.114);
+  col += vec3(0.095) * wind(p, t);
+  col -= vec3(0.035) * smoothstep(0.55, 0.8, fbm(vec2(p.x*0.7 - t*0.03, p.y*5.0 + 3.0)));
+  col *= 1.0 - 0.35*pow(length(uv - 0.5)*1.25, 2.0);
+  return col + grain * 0.035;
+}
+
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
   float aspect = uRes.x / uRes.y;
@@ -81,25 +93,31 @@ void main(){
   float grain = hash2(gl_FragCoord.xy + fract(t)*100.0) - 0.5;
 
   if (uLayer < 0.5) {
-    vec3 col = vec3(0.114);
-    col += vec3(0.095) * wind(p, t);
-    col -= vec3(0.035) * smoothstep(0.55, 0.8, fbm(vec2(p.x*0.7 - t*0.03, p.y*5.0 + 3.0)));
-    col *= 1.0 - 0.35*pow(length(uv - 0.5)*1.25, 2.0);
-    col += grain * 0.035;
-    gl_FragColor = vec4(col, 1.0);
+    gl_FragColor = vec4(charcoal(p, uv, t, grain), 1.0);
+    return;
+  }
+
+  float px = 1.5 / uRes.y;
+  vec3 paper = vec3(0.953, 0.945, 0.925) + grain * 0.03;
+
+  if (uLayer > 1.5) {
+    float dd = min(bank(p, aspect, uDark, t + 7.0), drops(p, aspect, uDark, t + 3.0));
+    float md = 1.0 - smoothstep(-px, px, dd);
+    float dl = min(bank(p, aspect, uLight, t), drops(p, aspect, uLight, t));
+    float ml = 1.0 - smoothstep(-px, px, dl);
+    float a = ml + md*(1.0 - ml);
+    gl_FragColor = vec4(paper*ml + charcoal(p, uv, t, grain)*md*(1.0 - ml), a);
     return;
   }
 
   float base = -0.43 - uLevel*0.45;
   float d = min(bank(p, aspect, base, t), drops(p, aspect, base, t));
-  float px = 1.5 / uRes.y;
   float m = 1.0 - smoothstep(-px, px, d);
-  vec3 paper = vec3(0.953, 0.945, 0.925) + grain * 0.03;
   gl_FragColor = vec4(paper * m, m);
 }`;
 
 export function initInk(canvas, layer = 0, state = { level: 1 }) {
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: layer === 1, premultipliedAlpha: true });
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: layer >= 1, premultipliedAlpha: true });
   if (!gl) return null;
 
   const make = (type, src) => {
@@ -124,6 +142,9 @@ export function initInk(canvas, layer = 0, state = { level: 1 }) {
   const uRes = gl.getUniformLocation(prog, 'uRes');
   const uTime = gl.getUniformLocation(prog, 'uTime');
   const uLevel = gl.getUniformLocation(prog, 'uLevel');
+  const uDark = gl.getUniformLocation(prog, 'uDark');
+  const uLight = gl.getUniformLocation(prog, 'uLight');
+  let cleared = false;
   gl.uniform1f(gl.getUniformLocation(prog, 'uLayer'), layer);
   gl.clearColor(0, 0, 0, 0);
 
@@ -143,6 +164,14 @@ export function initInk(canvas, layer = 0, state = { level: 1 }) {
     // skip the ink pass once it has sunk away
     if (state.paused) return;
     if (layer === 1 && state.level >= 0.999) { gl.clear(gl.COLOR_BUFFER_BIT); return; }
+    if (layer === 2) {
+      // only draw while a wipe is under way; 0..1 maps to hidden..covering
+      const w = state.current();
+      if (!w) { if (!cleared) { gl.clear(gl.COLOR_BUFFER_BIT); cleared = true; } return; }
+      cleared = false;
+      gl.uniform1f(uDark, -1 + 1.62 * w.dark);
+      gl.uniform1f(uLight, -1 + 1.62 * w.light);
+    }
     gl.uniform2f(uRes, canvas.width, canvas.height);
     gl.uniform1f(uTime, (now - start) / 1000);
     gl.uniform1f(uLevel, state.level);
