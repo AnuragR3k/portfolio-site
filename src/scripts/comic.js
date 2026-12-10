@@ -46,6 +46,9 @@ const F = {
   left: [-400, 0],
   rTop: [400, -264],
   rBot: [400, 212],
+  right: [400, 0],
+  lTop: [-400, -264],
+  lBot: [-400, 212],
 };
 const look = (k, extra = {}) => ({ x: -F[k][0], y: -F[k][1], ...extra });
 const spreadView = (extra = {}) => look('spread', { z: () => zFor(1700, 1040, 0.94), rotationX: 8, rotationY: 0, rotationZ: 0, ...extra });
@@ -53,8 +56,11 @@ const spreadView = (extra = {}) => look('spread', { z: () => zFor(1700, 1040, 0.
 // ---------------------------------------------------------------- timeline
 gsap.set('#cover', { z: 3, transformOrigin: '0% 50%' });
 gsap.set('#leaf1', { z: 2, transformOrigin: '0% 50%' });
+gsap.set('#leaf2', { z: 1.5, transformOrigin: '0% 50%' });
+gsap.set('#endFig', { y: 60, opacity: 0 });
 gsap.set('#phone', { rotation: -10 });
 gsap.set('#sfx', { z: 150, rotation: -8, scale: 0 });
+gsap.set('#whirr', { z: 140, rotation: -6, scale: 0, transformOrigin: '0% 100%' });
 gsap.set('#bubble', { z: 120, rotation: -4, scale: 0, transformOrigin: '20% 100%' });
 gsap.set('#cursor', { x: 96, y: -128 });
 gsap.set('#click', { scale: 0, transformOrigin: '50% 100%' });
@@ -64,6 +70,28 @@ gsap.set('.cap', { z: 0 });
 const clockEl = $('#clock');
 const clk = { s: 0 };
 const fmt = (t) => [t / 3600, (t / 60) % 60, t % 60].map((v) => String(Math.floor(v)).padStart(2, '0')).join(':');
+
+// training panel: a loss curve that draws itself, and an epoch counter
+const lossLine = document.querySelector('#loss .loss__line');
+const lossGhost = document.querySelector('#loss .loss__ghost');
+const epochEl = $('#epoch');
+const epoch = { e: 1 };
+const lossLen = { v: 1 };
+{
+  let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const pts = [];
+  for (let i = 0; i <= 40; i++) {
+    const x = 34 + i * 7;
+    const loss = 0.14 + 0.86 * Math.exp(-i / 8) + (rnd() - 0.5) * 0.12 * Math.exp(-i / 30);
+    pts.push(`${x.toFixed(1)} ${(128 - loss * 112).toFixed(1)}`);
+  }
+  const d = 'M' + pts.join(' L');
+  lossLine.setAttribute('d', d);
+  lossGhost.setAttribute('d', d);
+}
+const LOSS_LEN = lossLine.getTotalLength();
+[lossLine, lossGhost].forEach((p) => { p.style.strokeDasharray = LOSS_LEN; p.style.strokeDashoffset = LOSS_LEN; });
+const drawLoss = () => { [lossLine, lossGhost].forEach((p) => { p.style.strokeDashoffset = (LOSS_LEN * lossLen.v).toFixed(1); }); };
 
 // lift a page's pop-outs off the paper, or lay them back down
 const lift = (sel, at) => {
@@ -113,21 +141,44 @@ tl.to('#gameFig', { z: 0, duration: 0.35, ease: 'steps(3)' }, 9.0)
 capOut('.cap--game, .cap--research, .cap--build', 9.0);
 tl.to('#leaf1', { rotationY: -180, duration: 1.4 }, 10.3)
   .set('#leaf1', { z: 2.5 }, 11.75)
-  // page 4: the 2:47 alert
+  // page 4 (spread 2 left): training a small model at home
   .to(cam, look('left', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: 6, duration: 1.0 }), 12.0)
-  .to('#phone', { z: 90, rotation: -14, duration: 0.6, ease: 'steps(4)' }, 12.4)
-  .to('#sfx', { scale: 1, duration: 0.4, ease: 'steps(3)' }, 12.6);
-capIn('.cap--phone', 12.7);
-// page 5: the map
-tl.to(cam, look('rTop', { z: () => zFor(728, 400, 0.8), rotationY: -3, duration: 1.0 }), 13.9);
-capIn('.cap--map', 14.6);
-// page 6: close-up
-tl.to(cam, look('rBot', { z: () => zFor(728, 504, 0.82), rotationY: -2, rotationX: -2, duration: 1.0 }), 15.8)
-  .fromTo('#closeFig', { z: 0, x: 40 }, { z: 110, x: 0, duration: 0.6, ease: 'steps(5)' }, 16.2);
-capIn('.cap--close', 16.5);
+  .fromTo(lossLen, { v: 1 }, { v: 0, duration: 0.9, ease: 'steps(14)', onUpdate: drawLoss }, 12.3)
+  .fromTo(epoch, { e: 1 }, { e: 20, duration: 0.9, ease: 'steps(19)', onUpdate: () => { epochEl.textContent = `epoch ${Math.round(epoch.e)}/20`; } }, 12.3)
+  .to('#aiFig', { z: 90, duration: 0.6, ease: 'steps(5)' }, 12.4)
+  .to('#whirr', { scale: 1, duration: 0.35, ease: 'steps(3)' }, 12.7);
+lift('.pnl--model .pop2', 12.35);
+capIn('.cap--model', 12.9);
+// page 5 (spread 2 right): the 2:47 alert
+tl.to(cam, look('right', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: -6, duration: 1.0 }), 13.9)
+  .to('#phone', { z: 90, rotation: -14, duration: 0.6, ease: 'steps(4)' }, 14.3)
+  .to('#sfx', { scale: 1, duration: 0.4, ease: 'steps(3)' }, 14.5);
+capIn('.cap--phone', 14.6);
+// back to the spread, lay everything flat, turn the page
+tl.to(cam, spreadView({ duration: 1.2 }), 15.6);
+flatten('.pnl--model .pop2', 15.6);
+tl.to('#aiFig', { z: 0, duration: 0.35, ease: 'steps(3)' }, 15.6)
+  .to('#phone', { z: 0, rotation: -10, duration: 0.35, ease: 'steps(3)' }, 15.6)
+  .to('#whirr, #sfx', { scale: 0, duration: 0.3, ease: 'steps(2)' }, 15.6);
+capOut('.cap--model, .cap--phone', 15.6);
+tl.set('#leaf2', { z: 3.5 }, 16.85)
+  .to('#leaf2', { rotationY: -180, duration: 1.4 }, 16.9)
+  // page 6 (spread 3 left, top): the map
+  .to(cam, look('lTop', { z: () => zFor(728, 400, 0.8), rotationX: 0, rotationY: 3, duration: 1.0 }), 18.6);
+capIn('.cap--map', 19.3);
+// page 7 (spread 3 left, bottom): close-up
+tl.to(cam, look('lBot', { z: () => zFor(728, 504, 0.82), rotationY: 2, rotationX: -2, duration: 1.0 }), 20.5)
+  .fromTo('#closeFig', { z: 0, x: 40 }, { z: 110, x: 0, duration: 0.6, ease: 'steps(5)' }, 20.9);
+capIn('.cap--close', 21.2);
+// page 8 (spread 3 right): next issue
+tl.to(cam, look('right', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: -6, duration: 1.0 }), 22.4)
+  .to('#endFig', { y: 0, opacity: 1, z: 60, duration: 0.6, ease: 'steps(5)' }, 22.7);
+lift('.pnl--end .pop2', 22.75);
+capIn('.cap--end', 23.1);
 // pull back
-tl.to(cam, spreadView({ rotationX: 10, duration: 1.2 }), 17.7)
-  .to('#stamp', { scale: 1, duration: 0.4, ease: 'steps(3)' }, 18.9)
+tl.to(cam, spreadView({ rotationX: 10, duration: 1.2 }), 24.2);
+tl.to('#closeFig', { z: 0, duration: 0.35, ease: 'steps(3)' }, 24.2) // let the stamp sit on top
+  .to('#stamp', { scale: 1, duration: 0.4, ease: 'steps(3)' }, 25.2)
   .to({}, { duration: 0.6 });
 
 ScrollTrigger.create({
@@ -229,7 +280,7 @@ function buzzStep() {
   });
 }
 const boil = [
-  ['#phone', 3], ['#sfx', 4], ['#coverFig', 1.2], ['#closeFig', 1.5], ['.pnl--close .lyr--bg', 1.5], ['#cursor', 2], ['#gameFig', 1.5], ['#bubble', 2],
+  ['#phone', 3], ['#sfx', 4], ['#whirr', 3], ['#aiFig', 1.5], ['#endFig', 1.2], ['#coverFig', 1.2], ['#closeFig', 1.5], ['.pnl--close .lyr--bg', 1.5], ['#cursor', 2], ['#gameFig', 1.5], ['#bubble', 2],
 ].map(([sel, amp]) => [document.querySelector(sel), amp]);
 // the pop-out boxes shiver on twos too, like the character's lines
 document.querySelectorAll('.pop2').forEach((node) => boil.push([node, 1.6]));
@@ -308,5 +359,76 @@ if (!reduce) {
       stage.style.setProperty('--sy', cy.toFixed(3));
       stage.style.setProperty('--so', Math.min(Math.hypot(cx, cy) * 0.16, 0.16).toFixed(3));
     });
+  }
+}
+
+// ---------------------------------------------------------------- the comic store behind the book
+// The wall and the counter sit at different depths: they slide a little against the cursor and the
+// camera's pan, and lean in when the camera dives into a page. Smooth, small moves only.
+{
+  const wall = $('#storeWall'), front = $('#storeFront'), stage = $('#cb');
+  if (!reduce && wall && front) {
+    let tx = 0, ty = 0, mx = 0, my = 0, last = '';
+    stage.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      tx = (e.clientX / innerWidth) * 2 - 1;
+      ty = (e.clientY / innerHeight) * 2 - 1;
+    });
+    stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+    gsap.ticker.add((time, dtMs) => {
+      const k = 1 - Math.exp(-Math.min(dtMs, 50) / 1000 * 4);
+      mx += (tx - mx) * k;
+      my += (ty - my) * k;
+      const zNear = zFor(728, 928, 0.86), zFar = zFor(1700, 1040, 0.94);
+      const dive = Math.min(Math.max((gsap.getProperty(cam, 'z') - zFar) / (zNear - zFar), 0), 1);
+      const px = gsap.getProperty(cam, 'x') / 400; // -1 (right page) .. 1 (left page)
+      const key = `${mx.toFixed(3)}|${my.toFixed(3)}|${dive.toFixed(3)}|${px.toFixed(3)}`;
+      if (key === last) return;
+      last = key;
+      wall.style.transform = `translate3d(${(-mx * 10 + px * 10).toFixed(1)}px, ${(-my * 6).toFixed(1)}px, 0) scale(${(1 + dive * 0.035).toFixed(4)})`;
+      front.style.transform = `translate3d(${(-mx * 24 + px * 26).toFixed(1)}px, ${(-my * 10 + dive * 46).toFixed(1)}px, 0) scale(${(1 + dive * 0.07).toFixed(4)})`;
+    });
+  }
+}
+
+// ---------------------------------------------------------------- temporary loading screen
+// Counts the comic's images and fonts as they arrive, fills the bar on twos, then wipes away to the cover.
+{
+  const box = $('#loader');
+  if (box) {
+    const fill = $('#loaderFill'), pct = $('#loaderPct'), dots = box.querySelectorAll('.loader__dots i');
+    root.style.overflow = 'hidden';
+    lenis?.stop();
+    const bgs = ['/comic/store-wall.webp', '/comic/store-front.webp', '/comic/page.webp', '/comic/wear-cover.webp', '/comic/wear-game.webp', '/comic/wear-leaf.webp', '/comic/wear-phone.webp', '/comic/wear-right.webp', '/comic/wear-call.webp', '/comic/wear-map.webp'];
+    const jobs = [
+      ...[...document.querySelectorAll('.cb img')].map((img) => (img.complete ? Promise.resolve() : new Promise((ok) => { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', ok, { once: true }); }))),
+      ...bgs.map((src) => new Promise((ok) => { const im = new Image(); im.onload = im.onerror = ok; im.src = src; })),
+      document.fonts ? document.fonts.ready : Promise.resolve(),
+    ];
+    let done = 0, shown = 0, tick = 0, finished = false;
+    jobs.forEach((j) => j.then(() => { done++; }));
+    const started = performance.now();
+    const MIN_MS = 900, MAX_MS = 12000; // always show briefly; never block the page for long
+    const step = () => {
+      const target = Math.min(done / jobs.length, (performance.now() - started) / MIN_MS);
+      shown = Math.min(1, Math.max(shown, Math.min(target, shown + 0.12)));
+      fill.style.width = (shown * 100).toFixed(1) + '%';
+      pct.textContent = Math.round(shown * 100) + '%';
+      tick++;
+      dots.forEach((d, i) => d.classList.toggle('on', i < (Math.floor(tick / 3) % 4)));
+      if (!finished && (shown >= 1 || performance.now() - started > MAX_MS)) finish();
+    };
+    const id = setInterval(step, 1000 / 12);
+    const finish = () => {
+      finished = true;
+      clearInterval(id);
+      fill.style.width = '100%'; pct.textContent = '100%';
+      box.classList.add('is-done');
+      const unlock = () => { box.remove(); root.style.overflow = ''; lenis?.start(); ScrollTrigger.refresh(); };
+      if (reduce) { unlock(); return; }
+      gsap.timeline({ delay: 0.25, onComplete: unlock })
+        .to(box, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.45, ease: 'steps(5)' });
+    };
+    step();
   }
 }

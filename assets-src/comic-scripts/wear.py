@@ -1,5 +1,5 @@
 """Worn-paper overlays for the comic pages: wrinkles, creases, age, scuffs, tears, tape, dog-ears.
-python3 wear.py OUT_DIR   -> wear-cover.webp, wear-game.webp, wear-leaf.webp, wear-phone.webp, wear-right.webp
+python3 wear.py OUT_DIR   -> wear-cover/game/leaf/phone/right/call/map.webp
 Each is a transparent 1200x1500 image laid over one 800x1000 page."""
 import sys, os
 import numpy as np, cv2
@@ -257,4 +257,28 @@ scuffs(L, 54, 'rtb', 12, 0.45)
 tear(L, [(728, 0), (744, 30), (772, 40), (788, 72), (800, 80), (800, 0)], 55)
 tape(L, 742, 60, 100, 30, 38, 56)
 L.save('wear-right.webp')
+
+
+# ------------------------------------------------------------------ 2:47 phone page (right page)
+L = Layer()
+h, tn = crumple([(620, 180, 170, 18), (200, 880, 190, 22)], 61)
+h += crease_height([(560, 0), (520, 500), (590, 1000)], 14, 1.1, 62)
+wrinkles(L, h, tone=tn)
+age(L, 63, 0.18, spots=[(80, 420, 22, 0.1), (720, 760, 26, 0.1)])
+scuffs(L, 64, 'rtb', 11, 0.42)
+rip(L, [(800, 300), (772, 306), (748, 322)], 65)
+tape(L, 770, 312, 90, 30, -24, 66)
+dog_ear(L, 'br', 52, 67)
+L.save('wear-call.webp')
+
+# ------------------------------------------------------------------ map + close-up page (left page)
+L = Layer()
+h, tn = crumple([(220, 820, 200, 24), (660, 120, 120, 10)], 71)
+h += crease_height([(0, 600), (400, 560), (800, 610)], 14, 1.0, 72)
+wrinkles(L, h, 0.9, 0.75, tone=tn)
+age(L, 73, 0.2, spots=[(110, 300, 24, 0.12), (600, 950, 20, 0.1)])
+scuffs(L, 74, 'ltb', 12, 0.45)
+tear(L, [(0, 0), (64, 0), (50, 22), (30, 30), (14, 58), (0, 66)], 75)
+tape(L, 52, 50, 96, 30, -40, 76)
+L.save('wear-map.webp')
 print('ok')
