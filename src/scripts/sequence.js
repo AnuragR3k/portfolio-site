@@ -1,22 +1,28 @@
 // The comic page, drawn on one canvas so he can stand in front of the panel,
 // step into it, and so later panels can draw themselves in one after another.
 //
-// Main scene frames in /media/seq (0-based index):
-//   0-26   him alone, standing (idle expressions). Transparent background,
-//          cropped to a FIG.w x FIG.h box (scaled down for lg/sm).
-//   27-43  the room drawing itself in around him (1280x720).
-//   44-92  he walks to the desk, sits and types (1280x720).
-// Later panels in /media/panels/<id>: 1-10 sketch-in, 11-58 the clip (1280x720).
-export const SEQ = { count: 93, w: 1280, h: 720 };
+// Main scene frames (0-based index):
+//   0-26   him alone, standing (idle expressions), /media/seq 01-27.
+//          Transparent background, cropped to a FIG.w x FIG.h box.
+//   27-43  the room drawing itself in around him, /media/seq 28-44 (1280x720).
+//   44-139 he walks to the desk, sits and types, /media/room 001-096 (24 fps).
+// Later panels in /media/comic/<id>: 001-010 sketch-in, 011-106 the clip (24 fps).
+// The clip plays once from its start, then loops between two of its frames
+// that look most alike (loop: [a, b], clip frames 0-95), dissolving the last
+// LOOP_BLEND frames before b into the ones before a so the seam can't be seen.
+export const SEQ = { count: 140, w: 1280, h: 720 };
 export const PARTS = { idleEnd: 26, revealStart: 27, roomStart: 44 };
-export const PANEL = { count: 58, reveal: 10 };
+export const PANEL = { count: 106, reveal: 10 };
+const CLIP = PANEL.count - PANEL.reveal;
+const FPS = 24;
+const LOOP_BLEND = 12;
 // id, and where he is in the frame (x, 1280 px space) at the start and end,
 // kept in view on portrait screens
 export const PANELS = [
-  { id: 'logs', focus: [300, 640] },
-  { id: 'hunt', focus: [600, 620] },
-  { id: 'build', focus: [520, 560] },
-  { id: 'fix', focus: [800, 760] },
+  { id: 'logs', focus: [300, 640], loop: [26, 79] },
+  { id: 'hunt', focus: [600, 620], loop: [12, 60] },
+  { id: 'build', focus: [520, 560], loop: [47, 95] },
+  { id: 'fix', focus: [800, 760], loop: [12, 61] },
 ];
 
 // His figure in the idle frames (px of the 479x1238 source crop):
@@ -28,7 +34,18 @@ export const DESK = { top: 57, bottom: 695, cx: 391 };
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
 const smooth = (t) => t * t * (3 - 2 * t);
-const pad = (n) => String(n).padStart(2, '0');
+const pad = (n, w = 2) => String(n).padStart(w, '0');
+
+// Clip frame (0-95) at t seconds into the clip, and the frame dissolving in
+// on top of it near the loop seam.
+function clipAt(p, t) {
+  const [a, b] = p.loop, len = b - a;
+  let f = t * FPS;
+  if (f >= b) f = a + ((f - a) % len);
+  const base = Math.floor(f);
+  const w = (f - (b - LOOP_BLEND)) / LOOP_BLEND;
+  return { base, blend: w > 0 ? { i: base - len, w } : null };
+}
 
 // Horizontal point of a main-scene room frame to keep in view on narrow screens.
 function focus(i) {
@@ -41,12 +58,10 @@ export function initComic(canvas) {
   Object.assign(canvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block' });
   const ctx = canvas.getContext('2d');
   const size = window.innerWidth > 900 ? 'lg' : 'sm';
-  let queued = false;
-  const schedule = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => { queued = false; draw(); });
-  };
+  // One animation-frame loop draws everything. It keeps running while a
+  // panel clip is playing on screen and stops by itself otherwise.
+  let raf = 0, last = 0;
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(tick); };
 
   // Load in story order, a few at a time, so the first scene is ready first.
   const queue = [];
@@ -60,8 +75,10 @@ export function initComic(canvas) {
     }
   };
   const make = (src) => { const img = new Image(); img.decoding = 'async'; queue.push([img, src]); return img; };
-  const frames = Array.from({ length: SEQ.count }, (_, i) => make(`/media/seq/${size}-${pad(i + 1)}.webp`));
-  const panelFrames = PANELS.map((p) => Array.from({ length: PANEL.count }, (_, i) => make(`/media/panels/${p.id}/${size}-${pad(i + 1)}.webp`)));
+  const frames = Array.from({ length: SEQ.count }, (_, i) => make(i < PARTS.roomStart
+    ? `/media/seq/${size}-${pad(i + 1)}.webp`
+    : `/media/room/${size}-${pad(i - PARTS.roomStart + 1, 3)}.webp`));
+  const panelFrames = PANELS.map((p) => Array.from({ length: PANEL.count }, (_, i) => make(`/media/comic/${p.id}/${size}-${pad(i + 1, 3)}.webp`)));
   pump();
 
   // Everything the scroll timeline animates.
@@ -69,12 +86,15 @@ export function initComic(canvas) {
     fig: 0, // idle frame (0-26)
     figAlpha: 1,
     glide: 0, // 0 = standing on the page, 1 = at his spot inside the panel
-    room: PARTS.revealStart, // room frame (27-92)
+    room: PARTS.revealStart, // room frame (27-139)
     roomAlpha: 0,
     border: 0, // how much of the panel outline is drawn (0-1)
     drift: 0, // slow sway of the panel's corners (0-1)
-    out: 0, // 0-1: the main panel slides up and away
-    panels: PANELS.map(() => ({ frame: 0, show: 0, border: 0, drift: 0, out: 0 })),
+    out: 0, // 0-1: the main panel slides up and off the top
+    // enter: 1 = waiting below the screen, 0 = in place. out: 0-1, slides up
+    // and away. reveal: 0-1 through the sketch-in frames. play: clip running
+    // (t = seconds into it). fx: where the camera looks, follows him smoothly.
+    panels: PANELS.map((p) => ({ enter: 1, out: 0, reveal: 0, play: 0, t: 0, fx: p.focus[0], drift: 0 })),
   };
 
   let W = 0, H = 0, dpr = 1, L = null;
@@ -116,6 +136,25 @@ export function initComic(canvas) {
     ];
   }
 
+  // Panels move like a comic page being scrolled: the old one slides up and
+  // off the top, the next rises from below, tipped back a little (narrower at
+  // the top) and straightening as it settles.
+  const enterDy = (e) => e * (H - L.panel.y + 40);
+  const exitDy = (o) => -o * (L.panel.y + L.panel.h + 40);
+  function shape(p, d, e, o) {
+    const q = quad(p, d);
+    const tip = e * p.w * 0.085, sink = o * p.w * 0.05;
+    q[0][0] += tip; q[0][1] += e * p.h * 0.035;
+    q[1][0] -= tip; q[1][1] += e * p.h * 0.01;
+    q[2][0] -= sink; q[3][0] += sink;
+    return q;
+  }
+  // a slow push-in of the camera inside the panel
+  function zoom(f, z, p) {
+    const cx = p.x + p.w / 2, cy = p.y + p.h / 2;
+    return { x: cx - (cx - f.x) * z, y: cy - (cy - f.y) * z, w: f.w * z, h: f.h * z, s: f.s * z };
+  }
+
   // nearest frame in list[lo..hi] that has finished loading
   function loaded(list, i, lo, hi) {
     const ok = (k) => list[k].complete && list[k].naturalWidth;
@@ -126,7 +165,7 @@ export function initComic(canvas) {
 
   // One panel: picture clipped to the outline, then the outline itself
   // (drawn like a pen going round from the top-left corner).
-  function drawPanel(q, img, f, imgAlpha, border, alpha, dy) {
+  function drawPanel(q, img, f, imgAlpha, border, alpha, dy, img2, w2) {
     if (alpha <= 0) return;
     ctx.save();
     ctx.translate(0, dy);
@@ -138,6 +177,10 @@ export function initComic(canvas) {
       ctx.clip();
       ctx.globalAlpha = alpha * imgAlpha;
       ctx.drawImage(img, f.x, f.y, f.w, f.h);
+      if (img2 && w2 > 0) {
+        ctx.globalAlpha = alpha * imgAlpha * w2;
+        ctx.drawImage(img2, f.x, f.y, f.w, f.h);
+      }
       ctx.restore();
     }
     if (border > 0) {
@@ -177,22 +220,29 @@ export function initComic(canvas) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = '#f3f1ec';
     ctx.fillRect(0, 0, W, H);
-    const lift = (o) => -smooth(clamp01(o)) * H * 0.14;
 
     // main scene: the room
     if (state.out < 1) {
       const i = Math.round(state.room);
-      drawPanel(quad(L.panel, state.drift), loaded(frames, i, PARTS.revealStart, SEQ.count - 1), fit(L.panel, focus(i)),
-        state.roomAlpha, state.border, 1 - state.out, lift(state.out));
+      drawPanel(shape(L.panel, state.drift, 0, state.out), loaded(frames, i, PARTS.revealStart, SEQ.count - 1),
+        fit(L.panel, focus(i)), state.roomAlpha, state.border, 1, exitDy(state.out));
     }
 
     // later panels
     state.panels.forEach((s, k) => {
-      if (s.border <= 0 || s.out >= 1) return;
-      const i = Math.round(s.frame);
-      const [f0, f1] = PANELS[k].focus;
-      drawPanel(quad(L.panel, s.drift + 0.37 * (k + 1)), loaded(panelFrames[k], i, 0, PANEL.count - 1),
-        fit(L.panel, lerp(f0, f1, i / (PANEL.count - 1))), s.show, s.border, 1 - s.out, lift(s.out));
+      if (s.enter >= 1 || s.out >= 1) return;
+      const list = panelFrames[k], last = PANEL.count - 1;
+      let img, img2 = null, w2 = 0;
+      if (s.play > 0) {
+        const c = clipAt(PANELS[k], s.t);
+        img = loaded(list, PANEL.reveal + c.base, PANEL.reveal, last);
+        if (c.blend) { img2 = loaded(list, PANEL.reveal + c.blend.i, PANEL.reveal, last); w2 = c.blend.w; }
+      } else {
+        img = loaded(list, Math.round(s.reveal * (PANEL.reveal - 1)), 0, last);
+      }
+      const f = zoom(fit(L.panel, s.fx), 1 + 0.12 * s.enter + 0.035 * (1 - s.drift), L.panel);
+      drawPanel(shape(L.panel, s.drift + 0.37 * (k + 1), s.enter, s.out), img, f, 1, 1, 1,
+        enterDy(s.enter) + exitDy(s.out), img2, w2);
     });
 
     // him: in front of the page / panel, until he has stepped in
@@ -209,6 +259,25 @@ export function initComic(canvas) {
         ctx.restore();
       }
     }
+  }
+
+  function tick(now) {
+    raf = 0;
+    const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+    last = now;
+    let live = false;
+    state.panels.forEach((s, k) => {
+      const p = PANELS[k];
+      if (s.play <= 0) { s.t = 0; s.fx = p.focus[0]; return; }
+      if (s.enter >= 1 || s.out >= 1) return; // off screen: pause
+      live = true;
+      s.t += dt;
+      const target = lerp(p.focus[0], p.focus[1], clipAt(p, s.t).base / (CLIP - 1));
+      s.fx += (target - s.fx) * (1 - Math.exp(-dt * 2.5));
+    });
+    draw();
+    if (live) schedule();
+    else last = 0;
   }
 
   function resize() {

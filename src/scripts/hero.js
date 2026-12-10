@@ -1,7 +1,9 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import { initInk } from './ink.js';
-import { initComic, SEQ, PARTS, PANEL, PANELS } from './sequence.js';
+import { initComic, SEQ, PARTS, PANELS } from './sequence.js';
 
 // Centre of his chest in the landing cut-out, as a share of its width
 const CUT_CX = 254 / 462;
@@ -9,17 +11,22 @@ const CUT_CX = 254 / 462;
 gsap.registerPlugin(ScrollTrigger);
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Smooth scrolling: the page glides instead of jumping a notch per wheel tick.
+const lenis = reduce ? null : new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+if (lenis) {
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+}
 const bgState = { level: 0, paused: false };
 const inkState = { level: 1, paused: false };
 initInk(document.getElementById('bg'), 0, bgState);
 initInk(document.getElementById('ink'), 1, inkState);
 const comic = initComic(document.getElementById('comic'));
-// one ink wipe per panel change: dark rises over the old panel, then the
-// white ink floods back over it (0 = hidden, 1 = covering the screen)
-const wipes = PANELS.map(() => ({ dark: 0, light: 0 }));
-initInk(document.getElementById('wipe'), 2, {
-  current: () => wipes.find((w) => w.dark > 0.001 && w.light < 0.999),
-});
+let onPaper = false;
+const updateBar = () => document.body.classList.toggle('on-paper', onPaper);
 const cs = comic.state;
 const char = document.querySelector('.char');
 
@@ -43,7 +50,7 @@ document.fonts.load('1em "Charles Rosie"').finally(() => {
   const d = (s) => (reduce ? 0 : s);
   gsap.timeline({
     defaults: { ease: 'expo.out' },
-    onComplete: () => { document.documentElement.style.overflow = ''; setupScroll(); },
+    onComplete: () => { document.documentElement.style.overflow = ''; lenis?.start(); setupScroll(); },
   })
     .to(lvl, { intro: 0, duration: d(2.2), ease: 'power3.out', onUpdate: sync }, 0)
     .to(char, { yPercent: 0, autoAlpha: 1, duration: d(1.6) }, 0.4)
@@ -106,38 +113,34 @@ function setupScroll() {
     .to('.cap--two', { autoAlpha: 1, duration: 0.15 }, 7.15)
     .to('.cap--two span', { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.25 }, 7.2);
 
-  // 7. later panels: charcoal ink clouds rise over the last panel, white ink
-  //    floods back like on the landing, then the next outline draws itself,
-  //    the drawing sketches in and the clip plays as you scroll
-  // wipe timings in timeline units (one unit is about one screen of scroll)
-  const DARK = 0.75, GAP = 0.08, LIGHT = 0.92;
-  const WIPE = DARK + GAP + LIGHT;
+  // 7. later panels, like a comic page being scrolled: the last panel slides
+  //    up and off the top while the next rises from below, tipped back and
+  //    straightening as it lands. Its drawing sketches in on the way up, then
+  //    the clip plays and keeps looping (seamlessly) while you read.
+  const SLOT = 2.6; // scroll per panel: 1.3 to change over, the rest to read
+  const MOVE = 1.3;
+  const away = () => -window.innerHeight * 1.1; // insets and captions leave with their panel
   let T = 8.1;
   PANELS.forEach((p, k) => {
     const s = cs.panels[k];
-    const w = wipes[k];
-    tl.to(w, { dark: 1, duration: DARK, ease: 'power1.in' }, T)
-      .to(w, { light: 1, duration: LIGHT, ease: 'power1.inOut' }, T + DARK + GAP);
-    // the old panel goes away while it is hidden under the dark ink
-    if (k === 0) {
-      tl.to(cs, { out: 1, duration: 0.01 }, T + DARK)
-        .to(['.panel--hands', '.cap--two'], { autoAlpha: 0, duration: 0.3 }, T + DARK * 0.55);
-    } else {
-      const prev = PANELS[k - 1].id;
-      tl.to(cs.panels[k - 1], { out: 1, duration: 0.01 }, T + DARK)
-        .to([`.inset-${prev}`, `.cap-${prev}`], { autoAlpha: 0, duration: 0.3 }, T + DARK * 0.55);
-    }
-    const U = T + WIPE;
-    tl.to(s, { drift: 1, duration: 3.2 }, U)
-      .to(s, { border: 1, duration: 0.5, ease: 'power2.inOut' }, U + 0.15)
-      .to(s, { show: 1, duration: 0.01 }, U + 0.55)
-      .to(s, { frame: PANEL.reveal - 1, duration: 0.5 }, U + 0.55)
-      .to(s, { frame: PANEL.count - 1, duration: 1.6 }, U + 1.05)
-      .to(`.inset-${p.id}`, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power3.out' }, U + 0.9)
-      .to(`.inset-${p.id}`, { yPercent: -10, duration: 1.6 }, U + 0.9)
-      .to(`.cap-${p.id}`, { autoAlpha: 1, duration: 0.15 }, U + 1.0)
-      .to(`.cap-${p.id} span`, { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.25 }, U + 1.05);
-    T += 2.7 + WIPE;
+    const old = k === 0 ? cs : cs.panels[k - 1];
+    const oldEls = k === 0 ? ['.panel--hands', '.cap--two'] : [`.inset-${PANELS[k - 1].id}`, `.cap-${PANELS[k - 1].id}`];
+    const inset = `.inset-${p.id}`, cap = `.cap-${p.id}`;
+    const move = { duration: MOVE, ease: 'power1.inOut' };
+    tl.to(old, { out: 1, ...move }, T)
+      .to(oldEls, { y: away, ...move }, T)
+      .set(oldEls, { autoAlpha: 0 }, T + MOVE)
+      .to(s, { enter: 0, ...move }, T)
+      .to(s, { reveal: 1, duration: MOVE * 0.6 }, T + MOVE * 0.3)
+      .to(s, { play: 1, duration: 0.01 }, T + MOVE * 0.92)
+      .to(s, { drift: 1, duration: SLOT + MOVE }, T)
+      // the inset rides up with its panel, a little behind it
+      .set(inset, { autoAlpha: 1, y: () => window.innerHeight * 0.95 }, T)
+      .to(inset, { y: 0, ...move }, T + 0.12)
+      .to(inset, { yPercent: -8, duration: SLOT - MOVE }, T + MOVE + 0.12)
+      .to(cap, { autoAlpha: 1, duration: 0.15 }, T + MOVE)
+      .to(`${cap} span`, { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.25 }, T + MOVE + 0.05);
+    T += SLOT;
   });
   tl.to({}, { duration: 0.5 });
 
@@ -148,7 +151,7 @@ function setupScroll() {
     start: 'top top',
     end: `+=${Math.round(tl.duration() * 100)}%`,
     pin: true,
-    scrub: 0.6,
+    scrub: lenis ? 0.35 : 0.6,
     invalidateOnRefresh: true,
   });
 
@@ -156,8 +159,7 @@ function setupScroll() {
     const t = tl.time();
     // once the page covers everything, stop drawing the ink layers
     bgState.paused = inkState.paused = t > 1.35;
-    // the top bar goes back to its light look while dark ink covers the page
-    const dark = wipes.some((w) => w.dark > 0.85 && w.light < 0.7);
-    document.body.classList.toggle('on-paper', t > 1.0 && !dark);
+    onPaper = t > 1.0;
+    updateBar();
   });
 }

@@ -1,63 +1,294 @@
----
-import '../styles/global.css';
----
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Anurag R. | Your next teammate</title>
-    <meta name="description" content="Anurag R., SOC analyst and security engineer." />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Anurag</title>
+    <meta name="description" content="Anurag R. builds software: web apps, AI tools and security projects. A comic about going from twelve hours of Valorant a day to twelve hours of code." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'/%3E" type="image/svg+xml" />
     <link rel="preload" href="/fonts/charles-rosie.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bangers.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/comic-neue-bold.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body>
-    <main class="hero" id="hero">
-      <canvas class="layer layer--bg" id="bg" aria-hidden="true"></canvas>
-      <img class="char" src="/media/character-ink.webp" alt="Anurag, drawn in ink" width="462" height="1400" />
-      <canvas class="layer layer--ink" id="ink" aria-hidden="true"></canvas>
+  <body class="cbody">
+    <section class="cb" id="cb" aria-label="Respawn, a comic">
+      <div class="cb-stage">
+        <div class="cb-fit" id="fit">
+          <div class="cb-tilt" id="tilt">
+          <div class="cb-cam" id="cam">
+            <div class="cb-shadow"></div>
+            <div class="cb-thick" style="--d:-3px"></div>
+            <div class="cb-thick" style="--d:-6px"></div>
+            <div class="cb-thick" style="--d:-9px"></div>
 
-      <header class="bar">
-        <a class="bar__mark" href="/" aria-label="Home">AR</a>
-        <nav class="bar__nav" aria-label="Main">
-          <a href="#work">Work</a>
-          <a href="#about" class="is-accent">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
+            <!-- base right page: spread 2, right -->
+            <div class="cb-page cb-right"><i class="sheen wear-right" aria-hidden="true"></i>
+              <div class="pnl pnl--map" id="map">
+                <svg viewBox="0 0 728 400" class="map" aria-hidden="true"></svg>
+                <p class="cap cap--map">Something was breaking inside the system, one service after another.</p>
+              </div>
+              <div class="pnl pnl--close">
+                <img class="lyr lyr--bg" src="/comic/p-close-bg.webp" alt="" />
+                <img class="lyr pop close-fig" id="closeFig" src="/comic/p-close-fig.webp" alt="He looks up, focused" />
+                <p class="cap cap--close">Same focus. Different target.</p>
+              </div>
+              <a class="stamp" id="stamp" href="#contact">To be continued</a>
+            </div>
 
-      <h1 class="title">
-        <span class="title__kicker"><span>Meet</span></span>
-        <span class="title__line"><span>Your next</span></span>
-        <span class="title__line"><span>teammate</span></span>
-      </h1>
+            <!-- leaf 1: front = spread 1 right, back = spread 2 left -->
+            <div class="cb-leaf" id="leaf1">
+              <div class="face face--front"><i class="sheen wear-leaf" aria-hidden="true"></i>
+                <div class="pnl pnl--research">
+                  <svg class="spiral" id="spiral" viewBox="0 0 728 400" aria-hidden="true"></svg>
+                  <div class="win pop2" data-z="40" data-r="-2" style="left:36px;top:168px;width:300px">
+                    <div class="win__bar"><i></i><i></i><i></i></div>
+                    <div class="win__url">how does anti-cheat work?</div>
+                    <span class="ln" style="width:92%"></span><span class="ln" style="width:70%"></span><span class="ln" style="width:82%"></span>
+                  </div>
+                  <div class="term pop2" data-z="75" data-r="2" style="left:300px;top:226px;width:270px">
+                    <p>$ git init my-app</p><p>$ python3 train.py</p><p>$ nmap -sV localhost</p><p class="cur">$ _</p>
+                  </div>
+                  <div class="note pop2" data-z="105" data-r="-6" style="left:474px;top:30px;background:var(--lime)">How do APIs work?</div>
+                  <div class="note pop2" data-z="55" data-r="5" style="left:590px;top:128px;background:var(--peach)">Neural nets?</div>
+                  <div class="note pop2" data-z="90" data-r="-3" style="left:590px;top:272px;background:var(--paper)">What is Big-O?</div>
+                  <div class="note pop2" data-z="45" data-r="7" style="left:400px;top:130px;background:var(--orange);color:var(--paper)">OWASP Top 10</div>
+                  <p class="cap cap--research">Somewhere along the way I got more curious about how it all worked than about winning. So I started reading.</p>
+                </div>
+                <div class="pnl pnl--build">
+                  <a class="card pop2 card--link" href="https://github.com/AnuragR3k/greywatch" target="_blank" rel="noopener" data-project="Greywatch" data-desc="Open-source SIEM for Linux: SSH brute-force detection and Suricata event investigation." data-z="50" data-r="-3" style="left:28px;top:128px;width:230px">
+                    <div class="card__bar">Greywatch</div>
+                    <div class="card__body bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:35%"></i><i style="height:62%"></i><i style="height:78%"></i></div>
+                  </a>
+                  <a class="card pop2 card--link" href="https://github.com/AnuragR3k/mini-soar-triage" target="_blank" rel="noopener" data-project="Mini-SOAR" data-desc="Python SOAR tool that triages phishing and malware alerts for a Tier 1 SOC, with threat intel enrichment." data-z="80" data-r="2" style="left:286px;top:74px;width:228px">
+                    <div class="card__bar">Mini-SOAR</div>
+                    <div class="card__body flow"><b>alert</b><s></s><b>enrich</b><s></s><b>act</b></div>
+                  </a>
+                  <a class="card pop2 card--link" href="https://github.com/AnuragR3k/threat-intel-dashboard-abuseipdb" target="_blank" rel="noopener" data-project="Threat intel dashboard" data-desc="Pulls malicious IP data from AbuseIPDB and turns it into reports, blocklists and charts." data-z="40" data-r="4" style="left:536px;top:120px;width:170px">
+                    <div class="card__bar">Threat intel</div>
+                    <div class="card__body intel"><p>203.0.113.7 <em class="hi">97</em></p><p>198.51.100.4 <em>41</em></p><p>203.0.113.90 <em class="hi">88</em></p><p>192.0.2.15 <em>12</em></p></div>
+                  </a>
+                  <a class="card card--term pop2 card--link" href="https://github.com/AnuragR3k/vulnx" target="_blank" rel="noopener" data-project="vulnx" data-desc="Web vulnerability scanner and OSINT toolkit for recon and XSS testing." data-z="95" data-r="2" style="left:110px;top:312px;width:240px">
+                    <div class="card__bar">vulnx</div>
+                    <div class="card__body"><p>$ vulnx scan target</p><p class="hi">[high] outdated server</p><p>[med] open port 21</p></div>
+                  </a>
+                  <a class="card pop2 card--link" href="https://github.com/AnuragR3k/CloudPilot" target="_blank" rel="noopener" data-project="CloudPilot" data-z="60" data-r="-4" style="left:384px;top:306px;width:196px">
+                    <div class="card__bar">CloudPilot</div>
+                    <div class="card__body cloud"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M30 50 h62 a16 16 0 0 0 0-32 a24 24 0 0 0-44-6 a18 18 0 0 0-18 38z" fill="var(--lime)" stroke="var(--ink)" stroke-width="4"/><path d="M60 46 v-20 m-9 9 l9-9 9 9" fill="none" stroke="var(--ink)" stroke-width="4"/></svg></div>
+                  </a>
+                  <div class="phone-ui pop2" data-z="115" data-r="8" style="left:612px;top:286px"><i></i><i></i><i></i></div>
+                  <p class="cap cap--build">Then I started building. Websites, apps, AI tools, security tools.</p>
+                </div>
+              </div>
+              <div class="face face--back"><i class="sheen wear-phone" aria-hidden="true"></i>
+                <div class="pnl pnl--phone">
+                  <img class="lyr lyr--bg" src="/comic/p-phone-bg.webp" alt="" />
+                  <svg class="buzz" id="buzz" viewBox="0 0 728 928" aria-hidden="true"></svg>
+                  <img class="lyr pop phone" id="phone" src="/comic/p-phone.webp" alt="A phone lights up with an alert at 2:47" />
+                  <span class="sfx" id="sfx">BZZT!</span>
+                  <p class="cap cap--phone">Now I play a different game. 2:47 AM. One alert.</p>
+                </div>
+              </div>
+            </div>
 
-      <p class="hint">Scroll</p>
-
-      <!-- White comic page that the ink floods into -->
-      <section class="page" aria-label="About">
-        <canvas class="comic" id="comic" aria-hidden="true"></canvas>
-        <figure class="panel panel--inset panel--face"><img src="/media/inset-face.webp" alt="" width="720" height="540" /></figure>
-        <figure class="panel panel--inset panel--hands"><img src="/media/inset-hands.webp" alt="" width="720" height="540" /></figure>
-        <p class="cap cap--one"><span>Meet Anurag.</span><span>SOC analyst. Professional night owl.</span></p>
-        <p class="cap cap--two"><span>Most nights, you'll find me here,</span><span>reading logs nobody else wants to read.</span></p>
-
-        <figure class="panel panel--inset at-right inset-logs"><img src="/media/inset-logs.webp" alt="" width="720" height="540" /></figure>
-        <p class="cap at-tl cap-logs"><span>Line by line,</span><span>until the logs start talking.</span></p>
-        <figure class="panel panel--inset at-left inset-hunt"><img src="/media/inset-hunt.webp" alt="" width="720" height="540" /></figure>
-        <p class="cap at-br cap-hunt"><span>Most alerts are noise.</span><span>I hunt for the one that isn't.</span></p>
-        <figure class="panel panel--inset at-right inset-build"><img src="/media/inset-build.webp" alt="" width="720" height="540" /></figure>
-        <p class="cap at-tl cap-build"><span>After hours, I build my own tools:</span><span>Greywatch, Mini-SOAR, vulnx.</span></p>
-        <figure class="panel panel--inset at-left inset-fix"><img src="/media/inset-fix.webp" alt="" width="720" height="540" /></figure>
-        <p class="cap at-br cap-fix"><span>And when something breaks,</span><span>I open it up to see why.</span></p>
-
-        <!-- ink clouds that wipe from one panel to the next -->
-        <canvas class="wipe" id="wipe" aria-hidden="true"></canvas>
-      </section>
-    </main>
-
-    <script>
-      import '../scripts/hero.js';
-    </script>
+            <!-- cover: front = cover, back = spread 1 left -->
+            <div class="cb-cover" id="cover">
+              <div class="face face--front"><i class="sheen wear-cover" aria-hidden="true"></i>
+                <img class="lyr lyr--bg" src="/comic/cover-bg.webp" alt="" />
+                <div class="fig-shadow" id="figShadow"></div>
+                <img class="lyr pop cover-fig" id="coverFig" src="/comic/figure.webp" alt="Anurag, drawn as a comic cover" />
+                <p class="hint" id="hint">Scroll to read</p>
+              </div>
+              <div class="face face--back"><i class="sheen wear-game" aria-hidden="true"></i>
+                <div class="pnl pnl--game">
+                  <img class="lyr lyr--bg" src="/comic/p-game-bg.webp" alt="" />
+                  <div class="hud" id="hud"><span id="clock">00:00:00</span><small>hours played</small></div>
+                  <svg class="cursor" id="cursor" viewBox="0 0 40 56" aria-hidden="true">
+                    <path d="M4 4v40l10-9 7 16 7-3-7-16h14z" fill="var(--orange)" transform="translate(3 3)"/>
+                    <path d="M4 4v40l10-9 7 16 7-3-7-16h14z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>
+                  </svg>
+                  <svg class="click" id="click" viewBox="0 0 60 60" aria-hidden="true">
+                    <g stroke="var(--ink)" stroke-width="8" stroke-linecap="round"><path d="M30 4v12M8 14l8 8M52 14l-8 8"/></g>
+                    <g stroke="var(--paper)" stroke-width="3.5" stroke-linecap="round"><path d="M30 4v12M8 14l8 8M52 14l-8 8"/></g>
+                  </svg>
+                  <img class="lyr pop game-fig" id="gameFig" src="/comic/p-game-fig.webp" alt="He plays with a headset on" />
+                  <p class="bubble" id="bubble">One more game.</p>
+                  <p class="cap cap--game">I used to play Valorant twelve hours a day.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <dialog class="gh" id="gh" aria-labelledby="ghTitle">
+      <div class="gh__box">
+        <p class="gh__kicker">Watch the project?</p>
+        <h2 class="gh__title" id="ghTitle">Project</h2>
+        <p class="gh__desc" id="ghDesc"></p>
+        <p class="gh__path" id="ghPath"></p>
+        <div class="gh__row">
+          <a class="gh__go" id="ghGo" href="https://github.com/AnuragR3k" target="_blank" rel="noopener" autofocus>Watch on GitHub</a>
+          <button class="gh__no" id="ghNo" type="button">Keep reading</button>
+        </div>
+      </div>
+    </dialog>
+    <section class="next" id="contact" aria-label="Contact">
+      <p class="next__kicker">Issue no.02 · coming soon</p>
+      <h2 class="next__title">Your next teammate.</h2>
+      <p class="next__line">Builder. Problem solver. Recovering twelve-hours-a-day gamer.</p>
+      <a class="next__btn" href="https://github.com/AnuragR3k" rel="noopener">See my work on GitHub</a>
+    </section>
+    <script src="../scripts/comic.js"></script>
   </body>
 </html>
+
+<style is:global>
+  @font-face { font-family: 'Charles Rosie'; src: url('/fonts/charles-rosie.woff2') format('woff2'), url('/fonts/charles-rosie.woff') format('woff'); font-display: block; }
+  *, *::before, *::after { box-sizing: border-box; }
+  :root { --paper: #efeec2; --lime: #9bd655; --green: #2f9a48; --orange: #ec5b2c; --peach: #f3ad95; --ink: #1d1a1a; --ca: 0; }
+  html, body.cbody { background: var(--ink); }
+  .cbody { margin: 0; color: var(--ink); font-family: 'Charles Rosie', Georgia, serif; }
+  .cb { position: relative; height: 100vh; height: 100svh; overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(155, 214, 85, .16), transparent 60%),
+      radial-gradient(circle, rgba(47, 154, 72, .28) 1.6px, transparent 1.9px) 0 0 / 14px 14px,
+      var(--ink); }
+  .cb-stage { position: absolute; inset: 0; perspective: 1400px; perspective-origin: 50% 50%; }
+  .cb-fit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: scale3d(var(--fit, .7), var(--fit, .7), var(--fit, .7)); }
+  .cb-cam { position: absolute; left: -800px; top: -500px; width: 1600px; height: 1000px; transform-style: preserve-3d; }
+  .cb-tilt { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+  .cb-shadow { position: absolute; left: 820px; top: 40px; width: 780px; height: 980px; background: rgba(0, 0, 0, .55); filter: blur(28px);
+    transform: translate3d(calc(var(--sx, 0) * -40px), calc(var(--sy, 0) * -30px), -14px); }
+  .sheen { position: absolute; inset: 0; overflow: hidden; pointer-events: none; transform: translateZ(1px); }
+  /* old, handled paper: wrinkles, creases, age, scuffs, tears and tape, drawn by assets-src/comic-scripts/wear.py */
+  .wear-cover { background: url('/comic/wear-cover.webp') 0 0 / 100% 100% no-repeat; }
+  .wear-game { background: url('/comic/wear-game.webp') 0 0 / 100% 100% no-repeat; }
+  .wear-leaf { background: url('/comic/wear-leaf.webp') 0 0 / 100% 100% no-repeat; }
+  .wear-phone { background: url('/comic/wear-phone.webp') 0 0 / 100% 100% no-repeat; }
+  .wear-right { background: url('/comic/wear-right.webp') 0 0 / 100% 100% no-repeat; }
+  .sheen::before { content: ''; position: absolute; left: 33%; top: -60%; width: 34%; height: 220%;
+    background: linear-gradient(90deg, rgba(255, 255, 240, 0), rgba(255, 255, 240, .85), rgba(255, 255, 240, 0));
+    opacity: var(--so, 0); transform: translateX(calc(var(--sx, 0) * 140%)) rotate(18deg); }
+  .cb-thick { position: absolute; left: 802px; top: 4px; width: 794px; height: 996px; background: #d7d3a2; border: 1px solid #b9b58a; transform: translateZ(var(--d)); }
+  .cb-page, .face { position: absolute; width: 800px; height: 1000px; background: var(--paper) url('/comic/page.webp') center / cover; }
+  .cb-right { left: 800px; top: 0; transform-style: preserve-3d; box-shadow: inset 28px 0 40px -22px rgba(0, 0, 0, .35); }
+  .cb-cover, .cb-leaf { position: absolute; left: 800px; top: 0; width: 800px; height: 1000px; transform-origin: 0 50%; transform-style: preserve-3d; }
+  .face { inset: 0; transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .face * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .face--front { transform: translateZ(.5px); box-shadow: inset 28px 0 40px -22px rgba(0, 0, 0, .3); }
+  #cover > .face--front { box-shadow: inset 10px 0 0 rgba(0, 0, 0, .25); }
+  .face--back { transform: rotateY(180deg) translateZ(.5px); box-shadow: inset -28px 0 40px -22px rgba(0, 0, 0, .35); }
+  .lyr { position: absolute; display: block; user-select: none; -webkit-user-drag: none; }
+  .lyr--bg { inset: 0; width: 100%; height: 100%; }
+  .pop { filter: drop-shadow(calc(var(--ca) * 1px) 0 0 rgba(236, 91, 44, .6)) drop-shadow(calc(var(--ca) * -1px) calc(var(--ca) * .4px) 0 rgba(47, 154, 72, .6)); will-change: transform; }
+  .cover-fig { left: 268px; top: 92px; width: 309.5px; height: 894.5px; }
+  .fig-shadow { position: absolute; left: 268px; top: 92px; width: 309.5px; height: 894.5px; opacity: 0;
+    -webkit-mask: url('/comic/figure.webp') center / 100% 100% no-repeat; mask: url('/comic/figure.webp') center / 100% 100% no-repeat;
+    background: radial-gradient(circle, var(--ink) 2.2px, transparent 2.6px) 0 0 / 8px 8px; transform: translate(18px, 14px); }
+  .hint { position: absolute; left: 0; right: 0; bottom: -64px; text-align: center; color: var(--paper); font: 400 18px/1 'Bangers', Impact, sans-serif; letter-spacing: .3em; text-transform: uppercase; opacity: .8; }
+
+  .pnl { position: absolute; transform-style: preserve-3d; outline: 6px solid var(--ink); }
+  .pnl--game, .pnl--phone { left: 36px; top: 36px; width: 728px; height: 928px; }
+  .pnl--map, .pnl--research { left: 36px; top: 36px; width: 728px; height: 400px;
+    background: radial-gradient(circle, rgba(47, 154, 72, .32) 1.5px, transparent 1.8px) 0 0 / 9px 9px, var(--paper); }
+  .pnl--close, .pnl--build { left: 36px; top: 460px; width: 728px; height: 504px; }
+  .pnl--build { background:
+      linear-gradient(rgba(47, 154, 72, .35) 2px, transparent 2px) 0 0 / 36px 36px,
+      linear-gradient(90deg, rgba(47, 154, 72, .35) 2px, transparent 2px) 0 0 / 36px 36px,
+      radial-gradient(circle, rgba(47, 154, 72, .3) 1.4px, transparent 1.7px) 0 0 / 9px 9px, #d9ec9a; }
+  .phone { left: 174px; top: 150px; width: 380px; height: 620px; }
+  .close-fig { left: 292px; top: 0; width: 436px; height: 504px; }
+  .game-fig { left: 18px; top: 444px; width: 418px; height: 484px; }
+  .map, .buzz, .spiral { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  .hud { position: absolute; left: 281px; top: 105px; width: 170px; padding: 6px 0 5px; text-align: center; color: var(--ink); background: var(--paper);
+    border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--orange); transform: rotate(-1.8deg); font: 400 32px/1 'Bangers', Impact, sans-serif; letter-spacing: .05em; }
+  .hud small { display: block; margin-top: 3px; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; }
+  .cursor { position: absolute; left: 381px; top: 393px; width: 30px; height: 42px; }
+  .click { position: absolute; left: 362px; top: 364px; width: 40px; height: 40px; }
+  .bubble { position: absolute; left: 340px; top: 452px; margin: 0; padding: 14px 20px; background: #fff9e6; border: 4px solid var(--ink); border-radius: 50%;
+    font-size: 30px; line-height: 1; white-space: nowrap; box-shadow: 6px 6px 0 var(--orange); }
+  .bubble::after { content: ''; position: absolute; left: 26px; bottom: -24px; border: 14px solid transparent; border-top: 22px solid var(--ink); transform: skewX(20deg); }
+
+  .win, .term, .note, .card, .phone-ui { position: absolute; border: 4px solid var(--ink); box-shadow: 7px 7px 0 var(--ink); }
+  .win { background: #fffbe8; padding: 0 0 14px; }
+  .win__bar, .card__bar { display: flex; gap: 6px; padding: 7px 9px; border-bottom: 4px solid var(--ink); background: var(--lime); }
+  .win__bar i { width: 11px; height: 11px; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper); }
+  .win__url { margin: 12px 12px 10px; padding: 7px 10px; border: 3px solid var(--ink); border-radius: 20px; font: 700 16px/1.1 'Comic Neue', 'Comic Sans MS', sans-serif; }
+  .ln { display: block; height: 9px; margin: 9px 12px 0; background: radial-gradient(circle, var(--ink) 1.6px, transparent 1.9px) 0 0 / 6px 6px; }
+  .term { background: var(--ink); color: var(--lime); padding: 12px 14px; font: 700 16px/1.45 'Comic Neue', 'Comic Sans MS', sans-serif; box-shadow: 7px 7px 0 var(--orange); }
+  .term p, .card__body p { margin: 0; }
+  .note { padding: 12px 14px; max-width: 150px; font: 400 23px/1.02 'Bangers', Impact, sans-serif; letter-spacing: .04em; text-transform: uppercase; box-shadow: 6px 6px 0 var(--ink); }
+  .card { background: #fffbe8; }
+  .card__bar { font: 400 21px/1 'Bangers', Impact, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
+  .card__body { padding: 12px; font: 700 15px/1.4 'Comic Neue', 'Comic Sans MS', sans-serif; }
+  .bars { display: flex; align-items: flex-end; gap: 7px; height: 92px; }
+  .bars i { flex: 1; background: var(--orange); border: 3px solid var(--ink); }
+  .bars i:nth-child(2n) { background: var(--lime); }
+  .flow { display: flex; align-items: center; gap: 4px; font: 400 15px/1 'Bangers', Impact, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+  .flow b { padding: 8px 6px; border: 3px solid var(--ink); background: var(--peach); }
+  .flow s { flex: 1; height: 3px; background: var(--ink); text-decoration: none; }
+  .intel p { display: flex; justify-content: space-between; }
+  .intel em, .hi { font-style: normal; color: var(--orange); font-weight: 800; }
+  .card--term { background: var(--ink); color: var(--lime); }
+  .card--term .card__bar { background: var(--orange); color: var(--ink); }
+  .cloud svg { display: block; width: 100%; height: 70px; }
+  a.card--link { display: block; color: inherit; text-decoration: none; cursor: pointer; }
+  .card--term.card--link { color: var(--lime); }
+  .card--link::after { content: 'GitHub'; position: absolute; top: -24px; right: -12px; padding: 5px 7px; border: 3px solid var(--ink); background: var(--lime); color: var(--ink);
+    font: 400 13px/1 'Bangers', Impact, sans-serif; letter-spacing: .12em; text-transform: uppercase; transform: rotate(4deg); opacity: 0; pointer-events: none; }
+  .card--link:hover, .card--link:focus-visible { box-shadow: 9px 9px 0 var(--orange); outline: none; }
+  .card--term.card--link:hover, .card--term.card--link:focus-visible { box-shadow: 9px 9px 0 var(--lime); }
+  .card--link:hover::after, .card--link:focus-visible::after { opacity: 1; }
+
+  .gh { padding: 0; border: 5px solid var(--ink); background: var(--paper); color: var(--ink); width: min(500px, 90vw); box-shadow: 12px 12px 0 var(--orange); transform: rotate(-1deg); overflow: visible; }
+  .gh::backdrop { background: radial-gradient(circle, rgba(239, 238, 194, .16) 1.4px, transparent 1.7px) 0 0 / 8px 8px, rgba(29, 26, 26, .66); }
+  .gh__box { padding: 26px 28px 28px; }
+  .gh__kicker { display: inline-block; margin: 0 0 12px; padding: 6px 10px; background: var(--lime); border: 3px solid var(--ink); font: 400 17px/1 'Bangers', Impact, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+  .gh__title { margin: 0 0 10px; font: 400 44px/1 'Charles Rosie', Georgia, serif; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'dlig' 0, 'calt' 0; }
+  .gh__desc { margin: 0 0 10px; font: 700 17px/1.4 'Comic Neue', 'Comic Sans MS', sans-serif; }
+  .gh__path { margin: 0 0 20px; font: 700 14px/1.4 'Comic Neue', 'Comic Sans MS', sans-serif; color: var(--green); word-break: break-all; }
+  .gh__row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .gh__go, .gh__no { padding: 13px 16px; border: 4px solid var(--ink); color: var(--ink); text-decoration: none; cursor: pointer; font: 400 20px/1 'Bangers', Impact, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .gh__go { background: var(--lime); box-shadow: 6px 6px 0 var(--ink); }
+  .gh__no { background: var(--paper); box-shadow: 6px 6px 0 var(--peach); }
+  .gh__go:hover, .gh__go:focus-visible, .gh__no:hover, .gh__no:focus-visible { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); outline: none; }
+  .phone-ui { width: 92px; height: 170px; border-radius: 16px; background: var(--lime); padding: 22px 10px; display: grid; gap: 8px; align-content: start; }
+  .phone-ui i { display: block; height: 24px; border: 3px solid var(--ink); background: var(--paper); border-radius: 5px; }
+
+  .cap { position: absolute; margin: 0; max-width: 300px; padding: 14px 18px; background: var(--paper); border: 4px solid var(--ink);
+    box-shadow: 7px 7px 0 var(--lime); font-size: 25px; line-height: 1.15; opacity: 0; }
+  .cap--game { right: -16px; bottom: 300px; max-width: 290px; box-shadow: 7px 7px 0 var(--orange); }
+  .cap--research { left: -16px; top: -22px; max-width: 420px; font-size: 22px; }
+  .cap--build { left: -16px; top: -22px; max-width: 360px; font-size: 22px; box-shadow: 7px 7px 0 var(--orange); }
+  .cap--phone { left: -18px; bottom: 40px; }
+  .cap--map { right: -14px; bottom: -26px; max-width: 330px; }
+  .cap--close { left: -16px; top: 26px; max-width: 260px; box-shadow: 7px 7px 0 var(--orange); }
+  .sfx { position: absolute; right: 22px; top: 78px; font: 400 128px/0.9 'Bangers', Impact, sans-serif; color: var(--lime);
+    -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 9px 9px 0 var(--orange); letter-spacing: -.02em; }
+  .stamp { position: absolute; right: 40px; bottom: 30px; padding: 10px 20px; border: 5px solid var(--orange); color: var(--orange); background: var(--paper); text-decoration: none;
+    font: 400 36px/1 'Bangers', Impact, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
+  .next { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-content: center; gap: 22px; padding: 12vh 7vw; text-align: center;
+    background: radial-gradient(circle, rgba(47, 154, 72, .3) 1.5px, transparent 1.8px) 0 0 / 10px 10px, var(--paper); color: var(--ink); }
+  .next__kicker { margin: 0; font: 400 19px/1 'Bangers', Impact, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--green); }
+  .next__title { margin: 0; font: 400 min(12vw, 140px)/.95 'Charles Rosie', Georgia, serif; text-shadow: .05em .04em 0 var(--lime); }
+  .next__line { margin: 0; font-size: min(5vw, 30px); font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'dlig' 0, 'calt' 0; }
+  .next__roles { margin: 0; font: 700 18px/1.4 'Comic Neue', 'Comic Sans MS', sans-serif; }
+  .next__projects { margin: 0; font: 400 18px/1.5 'Bangers', Impact, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+  .next__btn { justify-self: center; margin-top: 10px; padding: 16px 26px; border: 4px solid var(--ink); background: var(--lime); color: var(--ink); text-decoration: none;
+    font: 400 24px/1 'Bangers', Impact, sans-serif; letter-spacing: .08em; text-transform: uppercase; box-shadow: 7px 7px 0 var(--orange); }
+  .next__btn:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--orange); }
+
+  @font-face { font-family: 'Bangers'; src: url('/fonts/bangers.woff2') format('woff2'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Comic Neue'; src: url('/fonts/comic-neue-bold.woff2') format('woff2'); font-weight: 700; font-display: block; }
+  @font-face { font-family: 'Inter Black Local'; src: url('/fonts/inter-black.woff2') format('woff2'); font-weight: 900; font-display: block; }
+
+
+  /* boxes get the same misprint as the character: colour plates slightly out of register, split wider on fast scroll */
+  .pop2 { filter: drop-shadow(calc(-3px - var(--ca) * 1px) calc(-2px - var(--ca) * .3px) 0 rgba(47, 154, 72, .6))
+                  drop-shadow(calc(3px + var(--ca) * 1px) calc(2px + var(--ca) * .3px) 0 rgba(236, 91, 44, .5)); }
+  .pop2 :is(p, b, em, div, span) { text-shadow: -1.5px -1px 0 rgba(47, 154, 72, .55), 1.5px 1px 0 rgba(236, 91, 44, .35); }
+  .pop2.note { text-shadow: -1.5px -1px 0 rgba(47, 154, 72, .55), 1.5px 1px 0 rgba(236, 91, 44, .35); }
+  @media (prefers-reduced-motion: reduce) { .pop { filter: none; } }
+</style>
