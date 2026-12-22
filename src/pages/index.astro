@@ -1,3 +1,6 @@
+---
+import Analytics from '@vercel/analytics/astro';
+---
 <!doctype html>
 <html lang="en">
   <head>
@@ -9,6 +12,7 @@
     <link rel="preload" href="/fonts/charles-rosie.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/bangers.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/comic-neue-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <Analytics />
   </head>
   <body class="cbody">
     <!-- temporary loading screen (the real intro is set aside in src/components/Intro.astro) -->
