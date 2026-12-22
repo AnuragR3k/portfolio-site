@@ -1,5 +1,5 @@
 """Worn-paper overlays for the comic pages: wrinkles, creases, age, scuffs, tears, tape, dog-ears.
-python3 wear.py OUT_DIR   -> wear-cover/game/leaf/phone/right/call/map/ask/seesby.webp
+python3 wear.py OUT_DIR   -> wear-cover/game/leaf/phone/right/call/map/focus/ask/seesby/fleet.webp
 Each is a transparent 1200x1500 image laid over one 800x1000 page."""
 import sys, os
 import numpy as np, cv2
@@ -283,7 +283,7 @@ tape(L, 52, 50, 96, 30, -40, 76)
 L.save('wear-map.webp')
 print('ok')
 
-# ------------------------------------------------------------------ AI question page (right page)
+# ------------------------------------------------------------------ close-up page (right page)
 L = Layer()
 h, tn = crumple([(640, 820, 180, 22), (140, 140, 110, 10)], 81)
 h += crease_height([(0, 640), (420, 600), (800, 650)], 14, 1.05, 82)
@@ -292,9 +292,9 @@ age(L, 83, 0.18, spots=[(700, 420, 22, 0.1), (90, 900, 26, 0.1)])
 scuffs(L, 84, 'rtb', 11, 0.42)
 rip(L, [(800, 520), (774, 528), (750, 546)], 85)
 dog_ear(L, 'tr', 44, 86)
-L.save('wear-ask.webp')
+L.save('wear-focus.webp')
 
-# ------------------------------------------------------------------ Seesby page (left page)
+# ------------------------------------------------------------------ AI question page (left page)
 L = Layer()
 h, tn = crumple([(180, 500, 180, 20), (680, 930, 120, 12)], 91)
 h += crease_height([(300, 0), (260, 480), (320, 1000)], 14, 0.95, 92)
@@ -303,4 +303,25 @@ age(L, 93, 0.18, spots=[(60, 760, 24, 0.12)])
 scuffs(L, 94, 'ltb', 11, 0.42)
 rip(L, [(0, 300), (26, 306), (50, 322)], 95)
 tape(L, 30, 312, 90, 30, 26, 96)
+L.save('wear-ask.webp')
+
+# ------------------------------------------------------------------ Seesby page (right page)
+L = Layer()
+h, tn = crumple([(620, 620, 180, 18), (120, 930, 120, 12)], 101)
+h += crease_height([(500, 0), (540, 480), (480, 1000)], 14, 0.95, 102)
+wrinkles(L, h, 0.9, 0.75, tone=tn)
+age(L, 103, 0.18, spots=[(740, 240, 24, 0.12)])
+scuffs(L, 104, 'rtb', 11, 0.42)
+dog_ear(L, 'br', 48, 105)
 L.save('wear-seesby.webp')
+
+# ------------------------------------------------------------------ AgentFleet page (left page)
+L = Layer()
+h, tn = crumple([(200, 180, 170, 18), (660, 860, 130, 12)], 111)
+h += crease_height([(0, 540), (400, 580), (800, 530)], 14, 0.95, 112)
+wrinkles(L, h, 0.9, 0.75, tone=tn)
+age(L, 113, 0.18, spots=[(70, 880, 24, 0.12)])
+scuffs(L, 114, 'ltb', 11, 0.42)
+rip(L, [(0, 660), (28, 652), (54, 664)], 115)
+tape(L, 34, 656, 90, 30, -22, 116)
+L.save('wear-fleet.webp')

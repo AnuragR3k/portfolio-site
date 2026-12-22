@@ -1,5 +1,8 @@
 ---
 import Analytics from '@vercel/analytics/astro';
+// AgentFleet page: the tools a coding agent can load, drawn as a fleet of robots; the risky ones get caught
+const fleet = ['mcp', 'skill', 'hook', 'mcp', 'plugin', 'skill', 'mcp', 'hook', 'skill', 'plugin', 'mcp', 'skill'];
+const risky = [2, 6, 9];
 ---
 <!doctype html>
 <html lang="en">
@@ -45,7 +48,7 @@ import Analytics from '@vercel/analytics/astro';
             <div class="cb-thick" style="--d:-6px"></div>
             <div class="cb-thick" style="--d:-9px"></div>
 
-            <!-- base right page: spread 4, right (the last page) -->
+            <!-- base right page: spread 5, right (the last page) -->
             <div class="cb-page cb-right"><i class="sheen wear-right" aria-hidden="true"></i>
               <div class="pnl pnl--end">
                 <p class="end__title pop2" data-z="70" data-r="-4">Next issue...</p>
@@ -56,23 +59,9 @@ import Analytics from '@vercel/analytics/astro';
               <a class="stamp" id="stamp" href="#contact">To be continued</a>
             </div>
 
-            <!-- leaf 3: front = spread 3 right (the question), back = spread 4 left (Seesby) -->
-            <div class="cb-leaf" id="leaf3">
-              <div class="face face--front"><i class="sheen wear-ask" aria-hidden="true"></i>
-                <div class="pnl pnl--ask">
-                  <p class="ask__q pop2" data-z="95" data-r="2">Best CRM for a small sales team?</p>
-                  <div class="card ask__a pop2" data-z="55" data-r="-2">
-                    <div class="card__bar">AI answer</div>
-                    <div class="card__body">
-                      <p>Here are the top picks:</p>
-                      <ol><li>Pipeline Pro</li><li>DealDesk</li><li class="ask__gap"><span id="askGap">your brand?</span></li></ol>
-                    </div>
-                  </div>
-                  <span class="sfx sfx--ask" id="askSfx">Not listed!</span>
-                  <p class="cap cap--ask">People ask AI what to buy now. If it never says your name, you never find out.</p>
-                </div>
-              </div>
-              <div class="face face--back"><i class="sheen wear-seesby" aria-hidden="true"></i>
+            <!-- leaf 4: front = spread 4 right (Seesby), back = spread 5 left (AgentFleet) -->
+            <div class="cb-leaf" id="leaf4">
+              <div class="face face--front"><i class="sheen wear-seesby" aria-hidden="true"></i>
                 <div class="pnl pnl--eyes">
                   <img class="lyr pop eyes-fig" id="eyesFig" src="/comic/p-close-fig.webp" alt="Close on his eyes behind his glasses" />
                 </div>
@@ -91,9 +80,48 @@ import Analytics from '@vercel/analytics/astro';
                   <ul class="sb__engines pop2" data-z="85" data-r="3" aria-label="AI engines Seesby asks">
                     <li>ChatGPT</li><li>Claude</li><li>Google AI Mode</li><li>Meta AI</li><li>DeepSeek</li><li>MiMo</li>
                   </ul>
-                  <a class="sb__go pop2" data-z="110" data-r="-2" id="sbGo" href="https://www.seesby.com" target="_blank" rel="noopener">Visit seesby.com</a>
+                  <a class="sb__go pop2" data-z="110" data-r="-2" id="sbGo" href="https://www.seesby.com" target="_blank" rel="noopener">Visit seesby.com<span class="sb__link" aria-hidden="true">https://www.seesby.com &#8599;</span></a>
                 </div>
                 <p class="cap cap--seesby">So I built Seesby. It asks six AI engines and shows who they recommend.</p>
+              </div>
+              <div class="face face--back"><i class="sheen wear-fleet" aria-hidden="true"></i>
+                <div class="pnl pnl--fleet">
+                  <p class="fl__name">AgentFleet</p>
+                  <ul class="fl__bots" id="flBots" aria-label="A fleet of agent tools, three of them flagged as risky">
+                    {fleet.map((kind, i) => <li class:list={['bot', risky.includes(i) && 'bot--risky']}><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 18V6M8 48v18M92 48v18" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="6" r="6" fill="var(--ink)"/><rect class="bot__head" x="16" y="18" width="68" height="60" stroke="var(--ink)" stroke-width="6"/><g class="bot__ok"><rect x="30" y="36" width="12" height="14"/><rect x="58" y="36" width="12" height="14"/><path d="M34 64h32" stroke="var(--ink)" stroke-width="5"/></g><g class="bot__bad"><path d="M26 34l18 9M74 34l-18 9M30 67l8-7 8 7 8-7 8 7 8-7" fill="none" stroke="var(--ink)" stroke-width="5"/><rect x="32" y="44" width="11" height="9"/><rect x="57" y="44" width="11" height="9"/></g></svg><b>{kind}</b></li>)}
+                  </ul>
+                  <div class="term fl__term pop2" data-z="80" data-r="-2">
+                    <p>$ agentfleet scan</p><p>12 tools found</p><p class="hi">[risk] permission checks are off</p><p class="hi">[risk] package not pinned</p><p class="hi">[risk] secret pasted in a config</p>
+                  </div>
+                  <p class="note fl__soon pop2" data-z="105" data-r="6">Coming soon</p>
+                  <span class="sfx sfx--fleet" id="fleetSfx">Caught!</span>
+                  <p class="cap cap--fleet">Now I'm building AgentFleet. It finds every tool your AI coding agents can load, and flags the risky ones.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- leaf 3: front = spread 3 right (close-up), back = spread 4 left (the question AI answers) -->
+            <div class="cb-leaf" id="leaf3">
+              <div class="face face--front"><i class="sheen wear-focus" aria-hidden="true"></i>
+                <div class="pnl pnl--close">
+                  <img class="lyr lyr--bg" src="/comic/p-close-bg.webp" alt="" />
+                  <img class="lyr pop close-fig" id="closeFig" src="/comic/p-close-fig.webp" alt="He looks up, focused" />
+                  <p class="cap cap--close">Same focus. Different target.</p>
+                </div>
+              </div>
+              <div class="face face--back"><i class="sheen wear-ask" aria-hidden="true"></i>
+                <div class="pnl pnl--ask">
+                  <p class="ask__q pop2" data-z="95" data-r="2">Best CRM for a small sales team?</p>
+                  <div class="card ask__a pop2" data-z="55" data-r="-2">
+                    <div class="card__bar">AI answer</div>
+                    <div class="card__body">
+                      <p>Here are the top picks:</p>
+                      <ol><li>Pipeline Pro</li><li>DealDesk</li><li class="ask__gap"><span id="askGap">your brand?</span></li></ol>
+                    </div>
+                  </div>
+                  <span class="sfx sfx--ask" id="askSfx">Not listed!</span>
+                  <p class="cap cap--ask">People ask AI what to buy now. If it never says your name, you never find out.</p>
+                </div>
               </div>
             </div>
 
@@ -110,13 +138,8 @@ import Analytics from '@vercel/analytics/astro';
               </div>
               <div class="face face--back"><i class="sheen wear-map" aria-hidden="true"></i>
                 <div class="pnl pnl--map" id="map">
-                  <svg viewBox="0 0 728 400" class="map" aria-hidden="true"></svg>
+                  <svg viewBox="0 0 728 928" class="map" aria-hidden="true"></svg>
                   <p class="cap cap--map">Something was breaking inside the system, one service after another.</p>
-                </div>
-                <div class="pnl pnl--close">
-                  <img class="lyr lyr--bg" src="/comic/p-close-bg.webp" alt="" />
-                  <img class="lyr pop close-fig" id="closeFig" src="/comic/p-close-fig.webp" alt="He looks up, focused" />
-                  <p class="cap cap--close">Same focus. Different target.</p>
                 </div>
               </div>
             </div>
@@ -351,15 +374,19 @@ import Analytics from '@vercel/analytics/astro';
   .ai-chat .you { color: var(--green); }
   .sfx.sfx--fan { left: 40px; right: auto; top: 640px; bottom: auto; font-size: 92px; color: var(--orange); -webkit-text-stroke: 4px var(--ink); text-shadow: 6px 6px 0 var(--lime); }
   .cap--model { left: -16px; top: -22px; max-width: 430px; font-size: 22px; }
-  .pnl--map, .pnl--research { left: 36px; top: 36px; width: 728px; height: 400px;
+  .pnl--research { left: 36px; top: 36px; width: 728px; height: 400px;
     background: radial-gradient(circle, rgba(47, 154, 72, .32) 1.5px, transparent 1.8px) 0 0 / 9px 9px, var(--paper); }
-  .pnl--close, .pnl--build { left: 36px; top: 460px; width: 728px; height: 504px; }
+  .pnl--map { left: 36px; top: 36px; width: 728px; height: 928px;
+    background: radial-gradient(circle, rgba(47, 154, 72, .32) 1.5px, transparent 1.8px) 0 0 / 9px 9px, var(--paper); }
+  .pnl--close { left: 36px; top: 36px; width: 728px; height: 928px; }
+  .pnl--close .lyr--bg { object-fit: cover; }
+  .pnl--build { left: 36px; top: 460px; width: 728px; height: 504px; }
   .pnl--build { background:
       linear-gradient(rgba(47, 154, 72, .35) 2px, transparent 2px) 0 0 / 36px 36px,
       linear-gradient(90deg, rgba(47, 154, 72, .35) 2px, transparent 2px) 0 0 / 36px 36px,
       radial-gradient(circle, rgba(47, 154, 72, .3) 1.4px, transparent 1.7px) 0 0 / 9px 9px, #d9ec9a; }
   .phone { left: 174px; top: 150px; width: 380px; height: 620px; }
-  .close-fig { left: 292px; top: 0; width: 436px; height: 504px; }
+  .close-fig { left: 38px; top: 131px; width: 690px; height: 797px; }
   .game-fig { left: 18px; top: 444px; width: 418px; height: 484px; }
   .map, .buzz, .spiral { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
@@ -455,6 +482,32 @@ import Analytics from '@vercel/analytics/astro';
   .sb__go { position: absolute; left: 330px; top: 558px; padding: 16px 22px; border: 5px solid var(--ink); outline: 3px solid var(--paper); background: var(--lime); color: var(--ink); text-decoration: none; white-space: nowrap;
     font: 400 38px/1 'Bangers', Impact, sans-serif; letter-spacing: .05em; box-shadow: 9px 9px 0 var(--orange); }
   .sb__go:hover, .sb__go:focus-visible { background: var(--paper); outline-width: 6px; }
+  /* the address pops up on hover; it is part of the link, and its ::before bridges the gap so the cursor can move onto it */
+  .sb__link { position: absolute; right: -8px; bottom: calc(100% + 14px); padding: 10px 14px; border: 4px solid var(--ink); background: var(--blue); color: var(--paper); rotate: 3deg; box-shadow: 6px 6px 0 var(--ink);
+    font: 700 25px/1 'Comic Neue', 'Comic Sans MS', sans-serif; letter-spacing: 0; text-decoration: underline; text-underline-offset: 4px; visibility: hidden; }
+  .sb__link::before { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 30px; }
+  .sb__go:hover .sb__link, .sb__go:focus-visible .sb__link { visibility: visible; }
+
+  /* AgentFleet page */
+  .wear-focus { background: url('/comic/wear-focus.webp') 0 0 / 100% 100% no-repeat; }
+  .wear-fleet { background: url('/comic/wear-fleet.webp') 0 0 / 100% 100% no-repeat; }
+  .pnl--fleet { left: 36px; top: 36px; width: 728px; height: 928px;
+    background: radial-gradient(circle, rgba(29, 26, 26, .34) 2px, transparent 2.4px) 0 0 / 10px 10px, var(--green); }
+  .fl__name { position: absolute; left: 34px; top: 112px; margin: 0; color: var(--paper); font: 400 152px/.86 'Bangers', Impact, sans-serif; letter-spacing: .01em; text-transform: uppercase; white-space: nowrap;
+    -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; text-shadow: 8px 8px 0 var(--ink); }
+  .fl__bots { position: absolute; left: 34px; right: 34px; top: 256px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 22px; }
+  .bot { display: grid; justify-items: center; gap: 2px; }
+  .bot svg { display: block; width: 112px; height: 103px; overflow: visible; }
+  .bot b { padding: 2px 8px; background: var(--ink); color: var(--paper); font: 400 19px/1.1 'Bangers', Impact, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .bot__head { fill: var(--lime); }
+  .bot__bad { display: none; }
+  .bot.is-caught .bot__head { fill: var(--orange); }
+  .bot.is-caught .bot__ok { display: none; }
+  .bot.is-caught .bot__bad { display: inline; }
+  .bot.is-caught b { background: var(--orange); color: var(--ink); }
+  .term.fl__term { left: 34px; top: 704px; width: 430px; font-size: 24px; line-height: 1.36; padding: 16px 20px; }
+  .note.fl__soon { left: 532px; top: 814px; max-width: none; margin: 0; background: var(--lime); font-size: 28px; white-space: nowrap; }
+  .sfx.sfx--fleet { left: auto; right: 14px; top: 700px; font-size: 92px; color: var(--orange); -webkit-text-stroke: 5px var(--ink); text-shadow: 6px 6px 0 var(--ink); }
 
   .cap { position: absolute; margin: 0; max-width: 300px; padding: 14px 18px; background: var(--paper); border: 4px solid var(--ink);
     box-shadow: 7px 7px 0 var(--lime); font-size: 25px; line-height: 1.15; opacity: 0; }
@@ -462,9 +515,10 @@ import Analytics from '@vercel/analytics/astro';
   .cap--research { left: -16px; top: -22px; max-width: 420px; font-size: 22px; }
   .cap--build { left: -16px; top: -22px; max-width: 360px; font-size: 22px; box-shadow: 7px 7px 0 var(--orange); }
   .cap--phone { left: -18px; bottom: 40px; }
-  .cap--map { right: -14px; bottom: -26px; max-width: 330px; }
+  .cap--map { left: -16px; bottom: 34px; max-width: 360px; }
   .cap--close { left: -16px; top: 26px; max-width: 260px; box-shadow: 7px 7px 0 var(--orange); }
   .cap--seesby { left: 20px; top: 236px; max-width: 430px; font-size: 24px; box-shadow: 7px 7px 0 var(--orange); }
+  .cap--fleet { left: -16px; top: -22px; max-width: 520px; font-size: 24px; box-shadow: 7px 7px 0 var(--orange); }
   .cap--ask { left: -16px; top: -22px; max-width: 440px; font-size: 24px; box-shadow: 7px 7px 0 var(--orange); }
   .sfx { position: absolute; right: 22px; top: 78px; font: 400 128px/0.9 'Bangers', Impact, sans-serif; color: var(--lime);
     -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 9px 9px 0 var(--orange); letter-spacing: -.02em; }

@@ -58,6 +58,8 @@ gsap.set('#cover', { z: 3, transformOrigin: '0% 50%' });
 gsap.set('#leaf1', { z: 2, transformOrigin: '0% 50%' });
 gsap.set('#leaf2', { z: 1.5, transformOrigin: '0% 50%' });
 gsap.set('#leaf3', { z: 1, transformOrigin: '0% 50%' });
+gsap.set('#leaf4', { z: 0.5, transformOrigin: '0% 50%' });
+gsap.set('#fleetSfx', { z: 130, rotation: -8, scale: 0, transformOrigin: '100% 100%' });
 gsap.set('#askSfx', { z: 140, rotation: -7, scale: 0, transformOrigin: '100% 0%' });
 gsap.set('#sbBars', { '--grow': 0 });
 gsap.set('#endFig', { y: 60, opacity: 0 });
@@ -166,41 +168,55 @@ tl.to('#aiFig', { z: 0, duration: 0.35, ease: 'steps(3)' }, 15.6)
 capOut('.cap--model, .cap--phone', 15.6);
 tl.set('#leaf2', { z: 3.5 }, 16.85)
   .to('#leaf2', { rotationY: -180, duration: 1.4 }, 16.9)
-  // page 6 (spread 3 left, top): the map
-  .to(cam, look('lTop', { z: () => zFor(728, 400, 0.8), rotationX: 0, rotationY: 3, duration: 1.0 }), 18.6);
+  // page 6 (spread 3 left): the map
+  .to(cam, look('left', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: 6, duration: 1.0 }), 18.6);
 capIn('.cap--map', 19.3);
-// page 7 (spread 3 left, bottom): close-up
-tl.to(cam, look('lBot', { z: () => zFor(728, 504, 0.82), rotationY: 2, rotationX: -2, duration: 1.0 }), 20.5)
+// page 7 (spread 3 right): close-up
+tl.to(cam, look('right', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: -6, duration: 1.0 }), 20.5)
   .fromTo('#closeFig', { z: 0, x: 40 }, { z: 110, x: 0, duration: 0.6, ease: 'steps(5)' }, 20.9);
 capIn('.cap--close', 21.2);
-// page 8 (spread 3 right): the question AI answers without you
-tl.to(cam, look('right', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: -6, duration: 1.0 }), 22.4)
-  .to('#askSfx', { scale: 1, duration: 0.35, ease: 'steps(3)' }, 23.3);
-lift('.pnl--ask .pop2', 22.8);
-capIn('.cap--ask', 23.4);
 // back to the spread, lay everything flat, turn the page
-tl.to(cam, spreadView({ duration: 1.2 }), 24.6);
-flatten('.pnl--ask .pop2', 24.6);
-tl.to('#closeFig', { z: 0, duration: 0.35, ease: 'steps(3)' }, 24.6)
-  .to('#askSfx', { scale: 0, duration: 0.3, ease: 'steps(2)' }, 24.6);
-capOut('.cap--map, .cap--close, .cap--ask', 24.6);
-tl.set('#leaf3', { z: 4.5 }, 25.85)
-  .to('#leaf3', { rotationY: -180, duration: 1.4 }, 25.9)
-  // page 9 (spread 4 left): Seesby
-  .to(cam, look('left', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: 6, duration: 1.0 }), 27.6)
+tl.to(cam, spreadView({ duration: 1.2 }), 22.4)
+  .to('#closeFig', { z: 0, duration: 0.35, ease: 'steps(3)' }, 22.4);
+capOut('.cap--map, .cap--close', 22.4);
+tl.set('#leaf3', { z: 4.5 }, 23.65)
+  .to('#leaf3', { rotationY: -180, duration: 1.4 }, 23.7)
+  // page 8 (spread 4 left): the question AI answers without you
+  .to(cam, look('left', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: 6, duration: 1.0 }), 25.4)
+  .to('#askSfx', { scale: 1, duration: 0.35, ease: 'steps(3)' }, 26.3);
+lift('.pnl--ask .pop2', 25.8);
+capIn('.cap--ask', 26.4);
+// page 9 (spread 4 right): Seesby, the answer to it
+tl.to(cam, look('right', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: -6, duration: 1.0 }), 27.6)
   .fromTo('#eyesFig', { x: 60 }, { x: 0, duration: 0.8, ease: 'steps(7)' }, 27.7)
   .fromTo('#sbSpark', { rotation: -90, scale: 0 }, { rotation: 0, scale: 1, transformOrigin: '50% 50%', duration: 0.5, ease: 'steps(5)' }, 28.0)
   .to('#sbBars', { '--grow': 1, duration: 0.6, ease: 'steps(7)' }, 28.3);
 lift('.pnl--seesby .pop2', 28.1);
 capIn('.cap--seesby', 28.6);
-// page 10 (spread 4 right): next issue
-tl.to(cam, look('right', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: -6, duration: 1.0 }), 30.0)
-  .to('#endFig', { y: 0, opacity: 1, z: 60, duration: 0.6, ease: 'steps(5)' }, 30.3);
-lift('.pnl--end .pop2', 30.35);
-capIn('.cap--end', 30.7);
+// hold on the whole Seesby spread, question left and answer right, then lay it flat and turn the page
+tl.to(cam, spreadView({ duration: 1.2 }), 30.0);
+flatten('.pnl--ask .pop2, .pnl--seesby .pop2', 32.0);
+tl.to('#askSfx', { scale: 0, duration: 0.3, ease: 'steps(2)' }, 32.0);
+capOut('.cap--ask, .cap--seesby', 32.0);
+tl.set('#leaf4', { z: 5.5 }, 32.45)
+  .to('#leaf4', { rotationY: -180, duration: 1.4 }, 32.5)
+  // page 10 (spread 5 left): AgentFleet
+  .to(cam, look('left', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: 6, duration: 1.0 }), 34.2);
+lift('.pnl--fleet .pop2', 34.6);
+// the scan catches the risky robots one by one
+const caught = { n: 0 };
+const riskyBots = document.querySelectorAll('.bot--risky');
+tl.to(caught, { n: riskyBots.length, duration: 0.9, ease: `steps(${riskyBots.length})`, onUpdate: () => riskyBots.forEach((b, i) => b.classList.toggle('is-caught', i < Math.round(caught.n))) }, 34.8)
+  .to('#fleetSfx', { scale: 1, duration: 0.35, ease: 'steps(3)' }, 35.6);
+capIn('.cap--fleet', 35.3);
+// page 11 (spread 5 right): next issue
+tl.to(cam, look('right', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: -6, duration: 1.0 }), 36.9)
+  .to('#endFig', { y: 0, opacity: 1, z: 60, duration: 0.6, ease: 'steps(5)' }, 37.2);
+lift('.pnl--end .pop2', 37.25);
+capIn('.cap--end', 37.6);
 // pull back
-tl.to(cam, spreadView({ rotationX: 10, duration: 1.2 }), 31.8)
-  .to('#stamp', { scale: 1, duration: 0.4, ease: 'steps(3)' }, 32.8)
+tl.to(cam, spreadView({ rotationX: 10, duration: 1.2 }), 38.7)
+  .to('#stamp', { scale: 1, duration: 0.4, ease: 'steps(3)' }, 39.7)
   .to({}, { duration: 0.6 });
 
 ScrollTrigger.create({
@@ -236,7 +252,7 @@ gsap.ticker.add(() => {
 // ---------------------------------------------------------------- network map
 const NS = 'http://www.w3.org/2000/svg';
 const svg = $('#map svg');
-const N = [[70, 70], [210, 50], [360, 95], [520, 60], [655, 115], [110, 200], [265, 185], [440, 205], [610, 235], [380, 300], [540, 320], [670, 330]];
+const N = [[70, 141], [210, 95], [360, 198], [520, 118], [655, 244], [110, 440], [265, 406], [440, 452], [610, 520], [380, 670], [540, 716], [670, 739]];
 const E = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [1, 6], [2, 6], [2, 7], [3, 7], [4, 8], [5, 6], [6, 7], [7, 8], [6, 9], [7, 9], [9, 10], [7, 10], [10, 11], [8, 11]];
 const ROUTE = [0, 1, 6, 7, 3, 4, 8, 11, 10, 9, 6, 5, 0];
 const el = (tag, attrs, parent = svg) => {
@@ -252,14 +268,15 @@ for (const [a, b] of E) {
 }
 const trail = el('polyline', { points: '', fill: 'none', stroke: '#ec5b2c', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-dasharray': '1 12' });
 const tint = [], box = [];
+const R = 32; // half a box
 N.forEach(([x, y], i) => {
-  tint[i] = el('rect', { x: x - 22 + 6, y: y - 22 + 5, width: 44, height: 44, fill: '#9bd655' });
-  box[i] = el('rect', { x: x - 22, y: y - 22, width: 44, height: 44, fill: 'none', stroke: '#1d1a1a', 'stroke-width': 4 });
-  el('line', { x1: x - 12, y1: y - 6, x2: x + 12, y2: y - 6, stroke: '#1d1a1a', 'stroke-width': 3 });
-  el('line', { x1: x - 12, y1: y + 4, x2: x + 4, y2: y + 4, stroke: '#1d1a1a', 'stroke-width': 3 });
+  tint[i] = el('rect', { x: x - R + 7, y: y - R + 6, width: R * 2, height: R * 2, fill: '#9bd655' });
+  box[i] = el('rect', { x: x - R, y: y - R, width: R * 2, height: R * 2, fill: 'none', stroke: '#1d1a1a', 'stroke-width': 5 });
+  el('line', { x1: x - 18, y1: y - 8, x2: x + 18, y2: y - 8, stroke: '#1d1a1a', 'stroke-width': 4 });
+  el('line', { x1: x - 18, y1: y + 6, x2: x + 6, y2: y + 6, stroke: '#1d1a1a', 'stroke-width': 4 });
 });
 for (const [i, t] of [[0, 'api'], [11, 'db']]) {
-  const tx = el('text', { x: N[i][0], y: N[i][1] + 44, 'text-anchor': 'middle', 'font-family': 'Bangers, Impact, sans-serif', 'font-size': 21, 'letter-spacing': 1, fill: '#1d1a1a' });
+  const tx = el('text', { x: N[i][0], y: N[i][1] + R + 32, 'text-anchor': 'middle', 'font-family': 'Bangers, Impact, sans-serif', 'font-size': 30, 'letter-spacing': 1, fill: '#1d1a1a' });
   tx.textContent = t;
 }
 const dotGhost = el('circle', { r: 12, fill: '#ec5b2c' });
@@ -302,7 +319,7 @@ function buzzStep() {
   });
 }
 const boil = [
-  ['#phone', 3], ['#sfx', 4], ['#whirr', 3], ['#aiFig', 1.5], ['#endFig', 1.2], ['#eyesFig', 1.5], ['#askSfx', 3], ['#sbSpark', 2], ['#coverFig', 1.2], ['#closeFig', 1.5], ['.pnl--close .lyr--bg', 1.5], ['#cursor', 2], ['#gameFig', 1.5], ['#bubble', 2],
+  ['#phone', 3], ['#sfx', 4], ['#whirr', 3], ['#aiFig', 1.5], ['#endFig', 1.2], ['#eyesFig', 1.5], ['#askSfx', 3], ['#sbSpark', 2], ['#fleetSfx', 3], ['#coverFig', 1.2], ['#closeFig', 1.5], ['.pnl--close .lyr--bg', 1.5], ['#cursor', 2], ['#gameFig', 1.5], ['#bubble', 2],
 ].map(([sel, amp]) => [document.querySelector(sel), amp]);
 // the pop-out boxes shiver on twos too, like the character's lines
 document.querySelectorAll('.pop2').forEach((node) => boil.push([node, 1.6]));
@@ -424,7 +441,7 @@ if (!reduce) {
     const fill = $('#loaderFill'), pct = $('#loaderPct'), dots = box.querySelectorAll('.loader__dots i');
     root.style.overflow = 'hidden';
     lenis?.stop();
-    const bgs = ['/comic/store-wall.webp', '/comic/store-front.webp', '/comic/page.webp', '/comic/wear-cover.webp', '/comic/wear-game.webp', '/comic/wear-leaf.webp', '/comic/wear-phone.webp', '/comic/wear-right.webp', '/comic/wear-call.webp', '/comic/wear-map.webp', '/comic/wear-ask.webp', '/comic/wear-seesby.webp'];
+    const bgs = ['/comic/store-wall.webp', '/comic/store-front.webp', '/comic/page.webp', '/comic/wear-cover.webp', '/comic/wear-game.webp', '/comic/wear-leaf.webp', '/comic/wear-phone.webp', '/comic/wear-right.webp', '/comic/wear-call.webp', '/comic/wear-map.webp', '/comic/wear-ask.webp', '/comic/wear-seesby.webp', '/comic/wear-focus.webp', '/comic/wear-fleet.webp'];
     const jobs = [
       ...[...document.querySelectorAll('.cb img')].map((img) => (img.complete ? Promise.resolve() : new Promise((ok) => { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', ok, { once: true }); }))),
       ...bgs.map((src) => new Promise((ok) => { const im = new Image(); im.onload = im.onerror = ok; im.src = src; })),
