@@ -1,5 +1,5 @@
 """Worn-paper overlays for the comic pages: wrinkles, creases, age, scuffs, tears, tape, dog-ears.
-python3 wear.py OUT_DIR   -> wear-cover/game/leaf/phone/right/call/map.webp
+python3 wear.py OUT_DIR   -> wear-cover/game/leaf/phone/right/call/map/ask/seesby.webp
 Each is a transparent 1200x1500 image laid over one 800x1000 page."""
 import sys, os
 import numpy as np, cv2
@@ -282,3 +282,25 @@ tear(L, [(0, 0), (64, 0), (50, 22), (30, 30), (14, 58), (0, 66)], 75)
 tape(L, 52, 50, 96, 30, -40, 76)
 L.save('wear-map.webp')
 print('ok')
+
+# ------------------------------------------------------------------ AI question page (right page)
+L = Layer()
+h, tn = crumple([(640, 820, 180, 22), (140, 140, 110, 10)], 81)
+h += crease_height([(0, 640), (420, 600), (800, 650)], 14, 1.05, 82)
+wrinkles(L, h, tone=tn)
+age(L, 83, 0.18, spots=[(700, 420, 22, 0.1), (90, 900, 26, 0.1)])
+scuffs(L, 84, 'rtb', 11, 0.42)
+rip(L, [(800, 520), (774, 528), (750, 546)], 85)
+dog_ear(L, 'tr', 44, 86)
+L.save('wear-ask.webp')
+
+# ------------------------------------------------------------------ Seesby page (left page)
+L = Layer()
+h, tn = crumple([(180, 500, 180, 20), (680, 930, 120, 12)], 91)
+h += crease_height([(300, 0), (260, 480), (320, 1000)], 14, 0.95, 92)
+wrinkles(L, h, 0.9, 0.75, tone=tn)
+age(L, 93, 0.18, spots=[(60, 760, 24, 0.12)])
+scuffs(L, 94, 'ltb', 11, 0.42)
+rip(L, [(0, 300), (26, 306), (50, 322)], 95)
+tape(L, 30, 312, 90, 30, 26, 96)
+L.save('wear-seesby.webp')

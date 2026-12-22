@@ -57,6 +57,9 @@ const spreadView = (extra = {}) => look('spread', { z: () => zFor(1700, 1040, 0.
 gsap.set('#cover', { z: 3, transformOrigin: '0% 50%' });
 gsap.set('#leaf1', { z: 2, transformOrigin: '0% 50%' });
 gsap.set('#leaf2', { z: 1.5, transformOrigin: '0% 50%' });
+gsap.set('#leaf3', { z: 1, transformOrigin: '0% 50%' });
+gsap.set('#askSfx', { z: 140, rotation: -7, scale: 0, transformOrigin: '100% 0%' });
+gsap.set('#sbBars', { '--grow': 0 });
 gsap.set('#endFig', { y: 60, opacity: 0 });
 gsap.set('#phone', { rotation: -10 });
 gsap.set('#sfx', { z: 150, rotation: -8, scale: 0 });
@@ -170,15 +173,34 @@ capIn('.cap--map', 19.3);
 tl.to(cam, look('lBot', { z: () => zFor(728, 504, 0.82), rotationY: 2, rotationX: -2, duration: 1.0 }), 20.5)
   .fromTo('#closeFig', { z: 0, x: 40 }, { z: 110, x: 0, duration: 0.6, ease: 'steps(5)' }, 20.9);
 capIn('.cap--close', 21.2);
-// page 8 (spread 3 right): next issue
+// page 8 (spread 3 right): the question AI answers without you
 tl.to(cam, look('right', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: -6, duration: 1.0 }), 22.4)
-  .to('#endFig', { y: 0, opacity: 1, z: 60, duration: 0.6, ease: 'steps(5)' }, 22.7);
-lift('.pnl--end .pop2', 22.75);
-capIn('.cap--end', 23.1);
+  .to('#askSfx', { scale: 1, duration: 0.35, ease: 'steps(3)' }, 23.3);
+lift('.pnl--ask .pop2', 22.8);
+capIn('.cap--ask', 23.4);
+// back to the spread, lay everything flat, turn the page
+tl.to(cam, spreadView({ duration: 1.2 }), 24.6);
+flatten('.pnl--ask .pop2', 24.6);
+tl.to('#closeFig', { z: 0, duration: 0.35, ease: 'steps(3)' }, 24.6)
+  .to('#askSfx', { scale: 0, duration: 0.3, ease: 'steps(2)' }, 24.6);
+capOut('.cap--map, .cap--close, .cap--ask', 24.6);
+tl.set('#leaf3', { z: 4.5 }, 25.85)
+  .to('#leaf3', { rotationY: -180, duration: 1.4 }, 25.9)
+  // page 9 (spread 4 left): Seesby
+  .to(cam, look('left', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: 6, duration: 1.0 }), 27.6)
+  .fromTo('#eyesFig', { x: 60 }, { x: 0, duration: 0.8, ease: 'steps(7)' }, 27.7)
+  .fromTo('#sbSpark', { rotation: -90, scale: 0 }, { rotation: 0, scale: 1, transformOrigin: '50% 50%', duration: 0.5, ease: 'steps(5)' }, 28.0)
+  .to('#sbBars', { '--grow': 1, duration: 0.6, ease: 'steps(7)' }, 28.3);
+lift('.pnl--seesby .pop2', 28.1);
+capIn('.cap--seesby', 28.6);
+// page 10 (spread 4 right): next issue
+tl.to(cam, look('right', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: -6, duration: 1.0 }), 30.0)
+  .to('#endFig', { y: 0, opacity: 1, z: 60, duration: 0.6, ease: 'steps(5)' }, 30.3);
+lift('.pnl--end .pop2', 30.35);
+capIn('.cap--end', 30.7);
 // pull back
-tl.to(cam, spreadView({ rotationX: 10, duration: 1.2 }), 24.2);
-tl.to('#closeFig', { z: 0, duration: 0.35, ease: 'steps(3)' }, 24.2) // let the stamp sit on top
-  .to('#stamp', { scale: 1, duration: 0.4, ease: 'steps(3)' }, 25.2)
+tl.to(cam, spreadView({ rotationX: 10, duration: 1.2 }), 31.8)
+  .to('#stamp', { scale: 1, duration: 0.4, ease: 'steps(3)' }, 32.8)
   .to({}, { duration: 0.6 });
 
 ScrollTrigger.create({
@@ -280,7 +302,7 @@ function buzzStep() {
   });
 }
 const boil = [
-  ['#phone', 3], ['#sfx', 4], ['#whirr', 3], ['#aiFig', 1.5], ['#endFig', 1.2], ['#coverFig', 1.2], ['#closeFig', 1.5], ['.pnl--close .lyr--bg', 1.5], ['#cursor', 2], ['#gameFig', 1.5], ['#bubble', 2],
+  ['#phone', 3], ['#sfx', 4], ['#whirr', 3], ['#aiFig', 1.5], ['#endFig', 1.2], ['#eyesFig', 1.5], ['#askSfx', 3], ['#sbSpark', 2], ['#coverFig', 1.2], ['#closeFig', 1.5], ['.pnl--close .lyr--bg', 1.5], ['#cursor', 2], ['#gameFig', 1.5], ['#bubble', 2],
 ].map(([sel, amp]) => [document.querySelector(sel), amp]);
 // the pop-out boxes shiver on twos too, like the character's lines
 document.querySelectorAll('.pop2').forEach((node) => boil.push([node, 1.6]));
@@ -402,7 +424,7 @@ if (!reduce) {
     const fill = $('#loaderFill'), pct = $('#loaderPct'), dots = box.querySelectorAll('.loader__dots i');
     root.style.overflow = 'hidden';
     lenis?.stop();
-    const bgs = ['/comic/store-wall.webp', '/comic/store-front.webp', '/comic/page.webp', '/comic/wear-cover.webp', '/comic/wear-game.webp', '/comic/wear-leaf.webp', '/comic/wear-phone.webp', '/comic/wear-right.webp', '/comic/wear-call.webp', '/comic/wear-map.webp'];
+    const bgs = ['/comic/store-wall.webp', '/comic/store-front.webp', '/comic/page.webp', '/comic/wear-cover.webp', '/comic/wear-game.webp', '/comic/wear-leaf.webp', '/comic/wear-phone.webp', '/comic/wear-right.webp', '/comic/wear-call.webp', '/comic/wear-map.webp', '/comic/wear-ask.webp', '/comic/wear-seesby.webp'];
     const jobs = [
       ...[...document.querySelectorAll('.cb img')].map((img) => (img.complete ? Promise.resolve() : new Promise((ok) => { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', ok, { once: true }); }))),
       ...bgs.map((src) => new Promise((ok) => { const im = new Image(); im.onload = im.onerror = ok; im.src = src; })),

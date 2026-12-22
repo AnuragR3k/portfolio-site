@@ -41,7 +41,7 @@
             <div class="cb-thick" style="--d:-6px"></div>
             <div class="cb-thick" style="--d:-9px"></div>
 
-            <!-- base right page: spread 3, right (the last page) -->
+            <!-- base right page: spread 4, right (the last page) -->
             <div class="cb-page cb-right"><i class="sheen wear-right" aria-hidden="true"></i>
               <div class="pnl pnl--end">
                 <p class="end__title pop2" data-z="70" data-r="-4">Next issue...</p>
@@ -50,6 +50,47 @@
                 <p class="cap cap--end">The next chapter starts on your team.</p>
               </div>
               <a class="stamp" id="stamp" href="#contact">To be continued</a>
+            </div>
+
+            <!-- leaf 3: front = spread 3 right (the question), back = spread 4 left (Seesby) -->
+            <div class="cb-leaf" id="leaf3">
+              <div class="face face--front"><i class="sheen wear-ask" aria-hidden="true"></i>
+                <div class="pnl pnl--ask">
+                  <p class="ask__q pop2" data-z="95" data-r="2">Best CRM for a small sales team?</p>
+                  <div class="card ask__a pop2" data-z="55" data-r="-2">
+                    <div class="card__bar">AI answer</div>
+                    <div class="card__body">
+                      <p>Here are the top picks:</p>
+                      <ol><li>Pipeline Pro</li><li>DealDesk</li><li class="ask__gap"><span id="askGap">your brand?</span></li></ol>
+                    </div>
+                  </div>
+                  <span class="sfx sfx--ask" id="askSfx">Not listed!</span>
+                  <p class="cap cap--ask">People ask AI what to buy now. If it never says your name, you never find out.</p>
+                </div>
+              </div>
+              <div class="face face--back"><i class="sheen wear-seesby" aria-hidden="true"></i>
+                <div class="pnl pnl--eyes">
+                  <img class="lyr pop eyes-fig" id="eyesFig" src="/comic/p-close-fig.webp" alt="Close on his eyes behind his glasses" />
+                </div>
+                <div class="pnl pnl--seesby">
+                  <p class="sb__name" id="sbName"><svg class="sb__spark" id="sbSpark" viewBox="0 0 600 600" aria-hidden="true"><path d="M240 0h120v120h120v120h120v120H480v120H360v120H240V480H120V360H0V240h120V120h120z"/></svg>Seesby</p>
+                  <p class="sb__tag">See who AI recommends.</p>
+                  <div class="card sb__report pop2" data-z="60" data-r="-2">
+                    <div class="card__bar">How often AI names you</div>
+                    <div class="card__body" id="sbBars">
+                      <p style="--v:.72"><b>Your brand</b><i></i></p>
+                      <p style="--v:.54"><b>Pipeline Pro</b><i></i></p>
+                      <p style="--v:.38"><b>DealDesk</b><i></i></p>
+                      <small>Sample report</small>
+                    </div>
+                  </div>
+                  <ul class="sb__engines pop2" data-z="85" data-r="3" aria-label="AI engines Seesby asks">
+                    <li>ChatGPT</li><li>Claude</li><li>Google AI Mode</li><li>Meta AI</li><li>DeepSeek</li><li>MiMo</li>
+                  </ul>
+                  <a class="sb__go pop2" data-z="110" data-r="-2" id="sbGo" href="https://www.seesby.com" target="_blank" rel="noopener">Visit seesby.com</a>
+                </div>
+                <p class="cap cap--seesby">So I built Seesby. It asks six AI engines and shows who they recommend.</p>
+              </div>
             </div>
 
             <!-- leaf 2: front = spread 2 right, back = spread 3 left -->
@@ -373,6 +414,44 @@
   .phone-ui { width: 92px; height: 170px; border-radius: 16px; background: var(--lime); padding: 22px 10px; display: grid; gap: 8px; align-content: start; }
   .phone-ui i { display: block; height: 24px; border: 3px solid var(--ink); background: var(--paper); border-radius: 5px; }
 
+  /* Seesby pages: one extra ink, Seesby's own blue, used nowhere else in the book */
+  .pnl--ask, .pnl--eyes, .pnl--seesby { --blue: #2b44e6; }
+  .wear-ask { background: url('/comic/wear-ask.webp') 0 0 / 100% 100% no-repeat; }
+  .wear-seesby { background: url('/comic/wear-seesby.webp') 0 0 / 100% 100% no-repeat; }
+  .pnl--ask { left: 36px; top: 36px; width: 728px; height: 928px;
+    background: radial-gradient(circle, var(--blue) 2.6px, transparent 3px) 0 0 / 11px 11px, var(--paper); }
+  .ask__q { position: absolute; left: 150px; top: 150px; width: 520px; margin: 0; padding: 26px 30px; border: 5px solid var(--ink); border-radius: 34px 34px 0 34px;
+    background: var(--blue); color: var(--paper); font: 400 58px/1 'Bangers', Impact, sans-serif; letter-spacing: .02em; box-shadow: 9px 9px 0 var(--ink); }
+  .card.ask__a { left: 48px; top: 366px; width: 540px; box-shadow: 9px 9px 0 var(--ink); }
+  .ask__a .card__bar { font-size: 28px; }
+  .ask__a .card__body { padding: 20px 24px 24px; font-size: 26px; }
+  .ask__a ol { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: pick; font: 400 44px/1 'Bangers', Impact, sans-serif; letter-spacing: .03em; }
+  .ask__a li { counter-increment: pick; display: flex; gap: 18px; align-items: center; padding: 11px 0; border-top: 4px solid var(--ink); }
+  .ask__a li::before { content: counter(pick); min-width: 26px; color: var(--green); }
+  .ask__gap span { flex: 1; padding: 8px 12px; border: 4px dashed var(--orange); color: var(--orange); }
+  .sfx.sfx--ask { left: auto; right: 24px; top: 716px; font-size: 104px; color: var(--orange); text-shadow: 7px 7px 0 var(--ink); white-space: nowrap; }
+  .pnl--eyes { left: 36px; top: 36px; width: 728px; height: 250px; overflow: hidden;
+    background: radial-gradient(circle, var(--ink) 2px, transparent 2.4px) 0 0 / 9px 9px, var(--blue); }
+  .lyr.eyes-fig { left: -20px; top: -318px; width: 1000px; height: 1156px; }
+  .pnl--seesby { left: 36px; top: 310px; width: 728px; height: 654px;
+    background: radial-gradient(circle, rgba(43, 68, 230, .75) 2px, transparent 2.4px) 0 0 / 11px 11px, var(--ink); }
+  .sb__name { position: absolute; left: 36px; top: 62px; margin: 0; display: flex; align-items: center; gap: 20px; color: var(--paper); font: 400 172px/.86 'Bangers', Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase;
+    text-shadow: 8px 8px 0 var(--blue); }
+  .sb__spark { width: 112px; height: 112px; overflow: visible; }
+  .sb__spark path { fill: var(--blue); stroke: var(--paper); stroke-width: 20; paint-order: stroke fill; }
+  .sb__tag { position: absolute; left: 40px; top: 226px; margin: 0; padding: 8px 12px; background: var(--lime); border: 4px solid var(--ink); font: 400 34px/1 'Bangers', Impact, sans-serif; letter-spacing: .05em; }
+  .card.sb__report { left: 34px; top: 318px; width: 392px; box-shadow: 8px 8px 0 var(--blue); }
+  .sb__report .card__bar { font-size: 24px; }
+  .sb__report p { display: grid; grid-template-columns: 116px 1fr; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 18px; }
+  .sb__report i { height: 28px; width: calc(var(--v) * var(--grow, 1) * 100%); border: 3px solid var(--ink); background: var(--peach); }
+  .sb__report p:first-child i { background: var(--blue); }
+  .sb__report small { font-size: 15px; }
+  .sb__engines { position: absolute; left: 466px; top: 300px; width: 226px; margin: 0; padding: 14px 18px; list-style: none; border: 4px solid var(--ink); background: var(--paper); box-shadow: 8px 8px 0 var(--orange);
+    font: 400 27px/1.24 'Bangers', Impact, sans-serif; letter-spacing: .04em; }
+  .sb__go { position: absolute; left: 330px; top: 558px; padding: 16px 22px; border: 5px solid var(--ink); outline: 3px solid var(--paper); background: var(--lime); color: var(--ink); text-decoration: none; white-space: nowrap;
+    font: 400 38px/1 'Bangers', Impact, sans-serif; letter-spacing: .05em; box-shadow: 9px 9px 0 var(--orange); }
+  .sb__go:hover, .sb__go:focus-visible { background: var(--paper); outline-width: 6px; }
+
   .cap { position: absolute; margin: 0; max-width: 300px; padding: 14px 18px; background: var(--paper); border: 4px solid var(--ink);
     box-shadow: 7px 7px 0 var(--lime); font-size: 25px; line-height: 1.15; opacity: 0; }
   .cap--game { right: -16px; bottom: 300px; max-width: 290px; box-shadow: 7px 7px 0 var(--orange); }
@@ -381,6 +460,8 @@
   .cap--phone { left: -18px; bottom: 40px; }
   .cap--map { right: -14px; bottom: -26px; max-width: 330px; }
   .cap--close { left: -16px; top: 26px; max-width: 260px; box-shadow: 7px 7px 0 var(--orange); }
+  .cap--seesby { left: 20px; top: 236px; max-width: 430px; font-size: 24px; box-shadow: 7px 7px 0 var(--orange); }
+  .cap--ask { left: -16px; top: -22px; max-width: 440px; font-size: 24px; box-shadow: 7px 7px 0 var(--orange); }
   .sfx { position: absolute; right: 22px; top: 78px; font: 400 128px/0.9 'Bangers', Impact, sans-serif; color: var(--lime);
     -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 9px 9px 0 var(--orange); letter-spacing: -.02em; }
   .stamp { position: absolute; right: 40px; bottom: 30px; padding: 10px 20px; border: 5px solid var(--orange); color: var(--orange); background: var(--paper); text-decoration: none;
