@@ -1,6 +1,6 @@
 ---
 import Analytics from '@vercel/analytics/astro';
-// AgentFleet page: the tools a coding agent can load, drawn as a fleet of robots; the risky ones get caught
+// Seesby scan page: the tools a coding agent can load, drawn as a fleet of robots; the risky ones get caught
 const fleet = ['mcp', 'skill', 'hook', 'mcp', 'plugin', 'skill', 'mcp', 'hook', 'skill', 'plugin', 'mcp', 'skill'];
 const risky = [2, 6, 9];
 ---
@@ -59,48 +59,49 @@ const risky = [2, 6, 9];
               <a class="stamp" id="stamp" href="#contact">To be continued</a>
             </div>
 
-            <!-- leaf 4: front = spread 4 right (Seesby), back = spread 5 left (AgentFleet) -->
+            <!-- leaf 4: front = spread 4 right (Seesby), back = spread 5 left (the Seesby scan) -->
             <div class="cb-leaf" id="leaf4">
               <div class="face face--front"><i class="sheen wear-seesby" aria-hidden="true"></i>
                 <div class="pnl pnl--eyes">
                   <img class="lyr pop eyes-fig" id="eyesFig" src="/comic/p-close-fig.webp" alt="Close on his eyes behind his glasses" />
                 </div>
                 <div class="pnl pnl--seesby">
-                  <p class="sb__name" id="sbName"><svg class="sb__spark" id="sbSpark" viewBox="0 0 600 600" aria-hidden="true"><path d="M240 0h120v120h120v120h120v120H480v120H360v120H240V480H120V360H0V240h120V120h120z"/></svg>Seesby</p>
-                  <p class="sb__tag">See who AI recommends.</p>
+                  <p class="sb__name" id="sbName"><svg class="sb__spark" id="sbSpark" viewBox="0 0 150 160" aria-hidden="true"><path fill-rule="evenodd" d="M19 5.8Q20.4 5 21.8 6.2L52.6 41.6H83.2V43.2L61.6 83.6V84.3H72.7L64.8 122.2L19 95Q11 90.2 4.6 84.6V82.6L16.1 63.8ZM23.2 66.8L58.1 90.6Q40 96 34.5 89Q27.5 81 23.2 66.8ZM130.6 5.8Q129.2 5 127.8 6.2L92.8 44.6L81.4 70.6V71.3H91.6L73.4 125V126.2H74.6L130.6 95Q138.6 90.2 145 84.6V82.6L133.5 63.8ZM126.4 66.8L91 90.6Q109.6 96 115.1 89Q122.1 81 126.4 66.8ZM17.2 101.6L54.4 125.2L39.6 132.1H38.4L17 102.6ZM132.4 101.6L93.4 125.2L110 132.1H111.2L132.6 102.6ZM63.2 134.4H84.8Q87 134.8 86 137.2L75.7 153.8Q74 155.4 72.1 153.8L62 137.2Q61 134.8 63.2 134.4Z"/></svg>Seesby</p>
+                  <p class="sb__tag">See what your agents load.</p>
                   <div class="card sb__report pop2" data-z="60" data-r="-2">
-                    <div class="card__bar">How often AI names you</div>
+                    <div class="card__bar">What one scan found</div>
                     <div class="card__body" id="sbBars">
-                      <p style="--v:.72"><b>Your brand</b><i></i></p>
-                      <p style="--v:.54"><b>Pipeline Pro</b><i></i></p>
-                      <p style="--v:.38"><b>DealDesk</b><i></i></p>
-                      <small>Sample report</small>
+                      <p style="--v:.8"><b>MCP servers</b><i></i></p>
+                      <p style="--v:.8"><b>Skills</b><i></i></p>
+                      <p style="--v:.4"><b>Hooks</b><i></i></p>
+                      <p style="--v:.4"><b>Plugins</b><i></i></p>
+                      <small>Sample scan</small>
                     </div>
                   </div>
-                  <ul class="sb__engines pop2" data-z="85" data-r="3" aria-label="AI engines Seesby asks">
-                    <li>ChatGPT</li><li>Claude</li><li>Google AI Mode</li><li>Meta AI</li><li>DeepSeek</li><li>MiMo</li>
+                  <ul class="sb__engines pop2" data-z="85" data-r="3" aria-label="Some of the coding agents Seesby checks">
+                    <li>Claude Code</li><li>Codex</li><li>Cursor</li><li>Gemini CLI</li><li>Copilot CLI</li><li>VS Code</li>
                   </ul>
                   <a class="sb__go pop2" data-z="110" data-r="-2" id="sbGo" href="https://www.seesby.com" target="_blank" rel="noopener">Visit seesby.com<span class="sb__link" aria-hidden="true">https://www.seesby.com &#8599;</span></a>
                 </div>
-                <p class="cap cap--seesby">So I built Seesby. It asks six AI engines and shows who they recommend.</p>
+                <p class="cap cap--seesby">So I built Seesby. It lists every tool your coding agents can load.</p>
               </div>
               <div class="face face--back"><i class="sheen wear-fleet" aria-hidden="true"></i>
                 <div class="pnl pnl--fleet">
-                  <p class="fl__name">AgentFleet</p>
-                  <ul class="fl__bots" id="flBots" aria-label="A fleet of agent tools, three of them flagged as risky">
+                  <p class="fl__name">One scan.</p>
+                  <ul class="fl__bots" id="flBots" aria-label="Twelve agent tools, three of them flagged as risky">
                     {fleet.map((kind, i) => <li class:list={['bot', risky.includes(i) && 'bot--risky']}><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 18V6M8 48v18M92 48v18" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="6" r="6" fill="var(--ink)"/><rect class="bot__head" x="16" y="18" width="68" height="60" stroke="var(--ink)" stroke-width="6"/><g class="bot__ok"><rect x="30" y="36" width="12" height="14"/><rect x="58" y="36" width="12" height="14"/><path d="M34 64h32" stroke="var(--ink)" stroke-width="5"/></g><g class="bot__bad"><path d="M26 34l18 9M74 34l-18 9M30 67l8-7 8 7 8-7 8 7 8-7" fill="none" stroke="var(--ink)" stroke-width="5"/><rect x="32" y="44" width="11" height="9"/><rect x="57" y="44" width="11" height="9"/></g></svg><b>{kind}</b></li>)}
                   </ul>
                   <div class="term fl__term pop2" data-z="80" data-r="-2">
-                    <p>$ agentfleet scan</p><p>12 tools found</p><p class="hi">[risk] permission checks are off</p><p class="hi">[risk] package not pinned</p><p class="hi">[risk] secret pasted in a config</p>
+                    <p>$ npx seesby scan</p><p>12 tools found</p><p class="hi">[risk] permission checks are off</p><p class="hi">[risk] package not pinned</p><p class="hi">[risk] secret pasted in a config</p>
                   </div>
-                  <p class="note fl__soon pop2" data-z="105" data-r="6">Coming soon</p>
+                  <p class="note fl__soon pop2" data-z="105" data-r="6">Free + open source</p>
                   <span class="sfx sfx--fleet" id="fleetSfx">Caught!</span>
-                  <p class="cap cap--fleet">Now I'm building AgentFleet. It finds every tool your AI coding agents can load, and flags the risky ones.</p>
+                  <p class="cap cap--fleet">One command. It flags the risky ones and tells you what changed.</p>
                 </div>
               </div>
             </div>
 
-            <!-- leaf 3: front = spread 3 right (close-up), back = spread 4 left (the question AI answers) -->
+            <!-- leaf 3: front = spread 3 right (close-up), back = spread 4 left (the question Seesby answers) -->
             <div class="cb-leaf" id="leaf3">
               <div class="face face--front"><i class="sheen wear-focus" aria-hidden="true"></i>
                 <div class="pnl pnl--close">
@@ -111,16 +112,16 @@ const risky = [2, 6, 9];
               </div>
               <div class="face face--back"><i class="sheen wear-ask" aria-hidden="true"></i>
                 <div class="pnl pnl--ask">
-                  <p class="ask__q pop2" data-z="95" data-r="2">Best CRM for a small sales team?</p>
+                  <p class="ask__q pop2" data-z="95" data-r="2">What can your coding agent load?</p>
                   <div class="card ask__a pop2" data-z="55" data-r="-2">
-                    <div class="card__bar">AI answer</div>
+                    <div class="card__bar">Your setup</div>
                     <div class="card__body">
-                      <p>Here are the top picks:</p>
-                      <ol><li>Pipeline Pro</li><li>DealDesk</li><li class="ask__gap"><span id="askGap">your brand?</span></li></ol>
+                      <p>The ones you know about:</p>
+                      <ol><li>MCP servers</li><li>Skills</li><li class="ask__gap"><span id="askGap">what else?</span></li></ol>
                     </div>
                   </div>
-                  <span class="sfx sfx--ask" id="askSfx">Not listed!</span>
-                  <p class="cap cap--ask">People ask AI what to buy now. If it never says your name, you never find out.</p>
+                  <span class="sfx sfx--ask" id="askSfx">No idea!</span>
+                  <p class="cap cap--ask">AI coding agents run tools you never look at. If one turns bad, you never find out.</p>
                 </div>
               </div>
             </div>
@@ -469,7 +470,7 @@ const risky = [2, 6, 9];
   .sb__name { position: absolute; left: 36px; top: 62px; margin: 0; display: flex; align-items: center; gap: 20px; color: var(--paper); font: 400 172px/.86 'Bangers', Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase;
     text-shadow: 8px 8px 0 var(--blue); }
   .sb__spark { width: 112px; height: 112px; overflow: visible; }
-  .sb__spark path { fill: var(--blue); stroke: var(--paper); stroke-width: 20; paint-order: stroke fill; }
+  .sb__spark path { fill: var(--paper); stroke: var(--blue); stroke-width: 7; paint-order: stroke fill; }
   .sb__tag { position: absolute; left: 40px; top: 226px; margin: 0; padding: 8px 12px; background: var(--lime); border: 4px solid var(--ink); font: 400 34px/1 'Bangers', Impact, sans-serif; letter-spacing: .05em; }
   .card.sb__report { left: 34px; top: 318px; width: 392px; box-shadow: 8px 8px 0 var(--blue); }
   .sb__report .card__bar { font-size: 24px; }
@@ -488,7 +489,7 @@ const risky = [2, 6, 9];
   .sb__link::before { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 30px; }
   .sb__go:hover .sb__link, .sb__go:focus-visible .sb__link { visibility: visible; }
 
-  /* AgentFleet page */
+  /* Seesby scan page */
   .wear-focus { background: url('/comic/wear-focus.webp') 0 0 / 100% 100% no-repeat; }
   .wear-fleet { background: url('/comic/wear-fleet.webp') 0 0 / 100% 100% no-repeat; }
   .pnl--fleet { left: 36px; top: 36px; width: 728px; height: 928px;
@@ -506,7 +507,7 @@ const risky = [2, 6, 9];
   .bot.is-caught .bot__bad { display: inline; }
   .bot.is-caught b { background: var(--orange); color: var(--ink); }
   .term.fl__term { left: 34px; top: 704px; width: 430px; font-size: 24px; line-height: 1.36; padding: 16px 20px; }
-  .note.fl__soon { left: 532px; top: 814px; max-width: none; margin: 0; background: var(--lime); font-size: 28px; white-space: nowrap; }
+  .note.fl__soon { left: 486px; top: 822px; max-width: none; margin: 0; background: var(--lime); font-size: 26px; white-space: nowrap; }
   .sfx.sfx--fleet { left: auto; right: 14px; top: 700px; font-size: 92px; color: var(--orange); -webkit-text-stroke: 5px var(--ink); text-shadow: 6px 6px 0 var(--ink); }
 
   .cap { position: absolute; margin: 0; max-width: 300px; padding: 14px 18px; background: var(--paper); border: 4px solid var(--ink);

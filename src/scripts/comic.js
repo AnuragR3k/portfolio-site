@@ -181,7 +181,7 @@ tl.to(cam, spreadView({ duration: 1.2 }), 22.4)
 capOut('.cap--map, .cap--close', 22.4);
 tl.set('#leaf3', { z: 4.5 }, 23.65)
   .to('#leaf3', { rotationY: -180, duration: 1.4 }, 23.7)
-  // page 8 (spread 4 left): the question AI answers without you
+  // page 8 (spread 4 left): what can your coding agent load?
   .to(cam, look('left', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: 6, duration: 1.0 }), 25.4)
   .to('#askSfx', { scale: 1, duration: 0.35, ease: 'steps(3)' }, 26.3);
 lift('.pnl--ask .pop2', 25.8);
@@ -200,7 +200,7 @@ tl.to('#askSfx', { scale: 0, duration: 0.3, ease: 'steps(2)' }, 32.0);
 capOut('.cap--ask, .cap--seesby', 32.0);
 tl.set('#leaf4', { z: 5.5 }, 32.45)
   .to('#leaf4', { rotationY: -180, duration: 1.4 }, 32.5)
-  // page 10 (spread 5 left): AgentFleet
+  // page 10 (spread 5 left): the Seesby scan
   .to(cam, look('left', { z: () => zFor(728, 928, 0.86), rotationX: 0, rotationY: 6, duration: 1.0 }), 34.2);
 lift('.pnl--fleet .pop2', 34.6);
 // the scan catches the risky robots one by one
